@@ -181,6 +181,73 @@ body.locked .app,body.locked .fab{display:none}
 .brand h1{margin:0 0 0 -3px;line-height:0}
 @media(max-width:380px){.hero .big{font-size:27px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== tampilan modern ===== */
+:root{--bg:#f4f4f8;--bd:#e9e9f1;--r:22px;--sh:0 1px 2px rgba(20,20,45,.04),0 10px 30px -18px rgba(20,20,45,.22)}
+@media(prefers-color-scheme:dark){:root{--bg:#09090f;--card:#14141d;--bd:#23232f;--sh:0 12px 30px -18px rgba(0,0,0,.8)}}
+.app{max-width:720px;padding-bottom:130px}
+header{padding:20px 0 6px}
+.ic{border-radius:50%;width:40px;height:40px}
+.greet{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:14px 2px 12px}
+.greet b{display:block;font-size:19px;font-weight:800;letter-spacing:-.5px}
+.greet small{font-size:12.5px}
+.sum{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:0 0 22px}
+.hero{background:radial-gradient(90% 120% at 100% 0,#c026d3 0,transparent 55%),radial-gradient(90% 130% at 0 100%,#2563eb 0,transparent 55%),#3b22a8;border-radius:30px;padding:22px}
+.hero::before,.hero::after{display:none}
+.htop{display:flex;justify-content:space-between;align-items:center}
+.peek{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:99px;padding:5px 12px;font:600 12px inherit;font-family:inherit;cursor:pointer}
+.hero .big{font-size:clamp(28px,9vw,40px);margin:8px 0 16px;font-variant-numeric:tabular-nums}
+.ratio{display:flex;gap:3px;height:8px;margin-bottom:8px}
+.ratio i{border-radius:9px;background:rgba(255,255,255,.22)}
+.ratio i.a{background:#6ee7b7}.ratio i.b{background:#fda4af}
+.legend{display:flex;justify-content:space-between;font-size:11.5px;color:rgba(255,255,255,.8);margin-bottom:14px}
+.sc{text-align:left;color:var(--tx);font:inherit;cursor:pointer;display:grid;grid-template-columns:auto 1fr;column-gap:11px;align-items:center;padding:14px;transition:transform .15s,border-color .15s}
+.sc:hover{transform:translateY(-2px)}
+.sc.on{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 18%,transparent)}
+.sc .ico{grid-row:1/3;margin:0;width:38px;height:38px;border-radius:50%}
+.sc b{font-size:clamp(13.5px,4vw,17px);font-variant-numeric:tabular-nums}
+.filters{gap:10px}
+#q{border-radius:99px;padding-top:13px;padding-bottom:13px;border-color:transparent}
+.filters #segTipe{background:color-mix(in srgb,var(--mu) 12%,transparent);border:0;border-radius:99px;padding:4px;gap:2px}
+.filters #segTipe button{flex:1;margin:0;padding:9px;border:0;border-radius:99px}
+.filters #segTipe button.on{background:var(--card);box-shadow:var(--sh)}
+.fline{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
+.fline .seg{flex:none;overflow:visible}
+.fline .seg button{background:var(--card)}
+.fline .seg button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.ltitle{display:flex;justify-content:space-between;align-items:baseline;margin:22px 4px 10px}
+.ltitle b{font-size:16px;font-weight:800;letter-spacing:-.3px}
+.ltitle small{font-size:12px}
+#list .card{padding:15px}
+.thumb.av{border-radius:50%}
+.bar{height:4px}
+.rt .amt,.sc b,.hero .big{white-space:nowrap}
+.empty{background:var(--card);border:1px dashed var(--bd);border-radius:var(--r)}
+.fab{left:50%;right:auto;translate:-50% 0;bottom:calc(20px + env(safe-area-inset-bottom));padding:16px 34px;white-space:nowrap}
+body.hide .hero .big,body.hide .legend,body.hide .sc b,body.hide #list .amt,body.hide #perSum{filter:blur(8px);user-select:none}
+@media(max-width:560px){.sc{grid-template-columns:minmax(0,1fr)}.sc .ico{grid-row:auto;margin-bottom:8px;width:32px;height:32px}.sc b{font-size:clamp(13px,4.2vw,17px)}}
+
+/* ===== desktop layar penuh ===== */
+@media(min-width:960px){
+.app{max-width:none;width:100%;padding:0 clamp(24px,3vw,48px) 110px;display:grid;grid-template-columns:clamp(330px,28vw,440px) minmax(0,1fr);column-gap:clamp(24px,2.5vw,40px);align-content:start}
+.app>header,.app>.banner{grid-column:1/-1}
+.app>header{border-bottom:1px solid var(--bd);padding:18px 0;margin-bottom:8px}
+.side{align-self:start;padding:4px 0 20px}
+@media(min-height:700px){.side{position:sticky;top:0}}
+.mainc{min-width:0;padding-top:18px}
+.sum{margin-bottom:0}
+.hero .big{font-size:clamp(30px,2.8vw,42px)}
+.sc{grid-template-columns:minmax(0,1fr)}
+.sc .ico{grid-row:auto;margin-bottom:10px}
+.filters{grid-template-columns:minmax(0,1fr) minmax(280px,380px);align-items:center;gap:12px 16px}
+.filters>#perRange,.filters>#perSum{grid-column:1/-1}
+.fline{grid-column:1/-1;margin:0;padding:2px 0;flex-wrap:wrap}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:14px;align-items:start}
+#list .card{margin:0;padding:18px}
+#list .empty{grid-column:1/-1;padding:90px 10px}
+@media(max-width:1199px){.filters{grid-template-columns:minmax(0,1fr)}}
+.fab{left:auto;right:clamp(24px,3vw,48px);translate:none;bottom:28px}
+}
 </style>
 </head>
 <body class="locked">
@@ -195,8 +262,13 @@ body.locked .app,body.locked .fab{display:none}
     </div>
   </header>
   <div class="banner" id="banner" hidden>Mode demo: data hanya tersimpan di browser ini. Buka ⚙ untuk menghubungkan ke Google Spreadsheet.</div>
+  <aside class="side">
+  <div class="greet"><div><b id="greet"></b><small class="mu" id="hari"></small></div></div>
   <section class="sum" id="sum"></section>
+  </aside>
+  <div class="mainc">
   <section class="filters">
+    <input id="q" type="search" placeholder="Cari nama atau nomor invoice…">
     <div class="seg" id="segTipe">
       <button data-v="semua" class="on">Semua</button><button data-v="piutang">Piutang</button><button data-v="hutang">Hutang</button>
     </div>
@@ -210,9 +282,10 @@ body.locked .app,body.locked .fab{display:none}
     </div>
     <div class="row2" id="perRange" hidden><input type="month" id="perFrom" aria-label="Dari bulan"><input type="month" id="perTo" aria-label="Sampai bulan"></div>
     <small class="mu" id="perSum" hidden></small>
-    <input id="q" type="search" placeholder="Cari nama atau nomor invoice…">
   </section>
+  <div class="ltitle"><b>Daftar tagihan</b><small class="mu" id="count"></small></div>
   <main id="list"></main>
+  </div>
 </div>
 <button class="fab" id="fab">＋ Catat</button>
 
@@ -277,7 +350,7 @@ body.locked .app,body.locked .fab{display:none}
   <form class="modal" id="fSet">
     <h2>Pengaturan</h2>
     <label>URL Web App (Google Apps Script)
-      <input id="sUrl" placeholder="https://script.google.com/macros/s/AKfycbycpvvuhGbh41wZ8OsRZdk60uWRulvB9FOg_T3N8xmt3R3sotC83hiX6Tis14UG9g/exec">
+      <input id="sUrl" placeholder="https://script.google.com/macros/s/XXXX/exec">
     </label>
     <label>Password (sama dengan SECRET di Code.gs)
       <input id="sKey" type="password" autocomplete="off">
@@ -450,10 +523,19 @@ function render(){
   const sum=t=>all.filter(x=>x.d.tipe===t&&x.c.st!=='lunas').reduce((a,x)=>a+x.c.sisa,0);
   const telat=all.filter(x=>x.c.st==='telat').length;
   const net=sum('piutang')-sum('hutang');
+  const piu=sum('piutang'),hut=sum('hutang'),pp=piu+hut?Math.round(piu/(piu+hut)*100):0;
+  const jam=new Date().getHours(),salam=jam<11?'Selamat pagi':jam<15?'Selamat siang':jam<18?'Selamat sore':'Selamat malam';
+  $('#greet').textContent=salam+(S.owner?', '+S.owner:'')+' 👋';
+  $('#hari').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const hide=document.body.classList.contains('hide');
   $('#sum').innerHTML=`
-    <div class="hero"><small>Saldo bersih</small><b class="big">${net<0?'-':''}${rp(Math.abs(net))}</b><span class="chip ${telat?'alert':''}">${telat?`⚠ ${telat} jatuh tempo terlewat`:'✓ Tidak ada yang terlambat'}</span></div>
-    <div class="sc in"><div class="ico">↓</div><small>Piutang · ke saya</small><b>${rp(sum('piutang'))}</b></div>
-    <div class="sc out"><div class="ico">↑</div><small>Hutang · saya</small><b>${rp(sum('hutang'))}</b></div>`;
+    <div class="hero"><div class="htop"><small>Saldo bersih</small><button type="button" class="peek" data-peek>${hide?'Tampilkan':'Sembunyikan'}</button></div>
+      <b class="big">${net<0?'-':''}${rp(Math.abs(net))}</b>
+      <div class="ratio">${piu+hut?`<i class="a" style="flex:${piu}"></i><i class="b" style="flex:${hut}"></i>`:'<i style="flex:1"></i>'}</div>
+      <div class="legend"><span>Piutang ${pp}%</span><span>Hutang ${piu+hut?100-pp:0}%</span></div>
+      <span class="chip ${telat?'alert':''}">${telat?`⚠ ${telat} jatuh tempo terlewat`:'✓ Tidak ada yang terlambat'}</span></div>
+    <button type="button" class="sc in ${fTipe==='piutang'?'on':''}" data-tipe="piutang" aria-pressed="${fTipe==='piutang'}"><span class="ico">↓</span><small>Piutang · ke saya</small><b>${rp(piu)}</b></button>
+    <button type="button" class="sc out ${fTipe==='hutang'?'on':''}" data-tipe="hutang" aria-pressed="${fTipe==='hutang'}"><span class="ico">↑</span><small>Hutang · saya</small><b>${rp(hut)}</b></button>`;
   const hue=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))%360;return h};
   const q=qs.trim().toLowerCase();
   const pEnd=fPer==='12'?addMonths(today(),11).slice(0,7):fPer==='custom'?$('#perTo').value:'',pFrom=fPer==='custom'?$('#perFrom').value:'';
@@ -479,6 +561,7 @@ function render(){
     const ja=a.first?a.first.r.due||'9999':'',jb=b.first?b.first.r.due||'9999':'';
     return ja!==jb?(ja<jb?-1:1):a.name.localeCompare(b.name);
   });
+  $('#count').textContent=custs.length+' orang';
   $('#list').innerHTML=custs.length?custs.map(c=>{
     const mixed=c.pos>0&&c.neg>0,val=mixed?c.pos-c.neg:(c.pos||c.neg),cls=mixed?(val>=0?'pos':'neg'):(c.pos?'pos':'neg');
     const lbl=mixed?'Saldo':(c.pos?'Piutang':(c.neg?'Hutang':''));
@@ -563,6 +646,12 @@ $('#q').addEventListener('input',e=>{qs=e.target.value;render()});
 $('#list').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openCust(c.dataset.cust)});
 $('#custBody').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openDetail(c.dataset.id)});
 $('#btnSync').onclick=load;
+if(localStorage.getItem('ch_hide')==='1')document.body.classList.add('hide');
+$('#sum').addEventListener('click',e=>{
+  if(e.target.closest('[data-peek]')){localStorage.setItem('ch_hide',document.body.classList.toggle('hide')?'1':'0');render();return}
+  const b=e.target.closest('[data-tipe]');if(!b)return;
+  fTipe=fTipe===b.dataset.tipe?'semua':b.dataset.tipe;setSeg('#segTipe',fTipe);render();
+});
 
 /* ---------- form catat ---------- */
 let editId=null,tipeVal='piutang',fp={nw:null,old:'',rm:false};
