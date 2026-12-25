@@ -248,6 +248,36 @@ body.hide .hero .big,body.hide .legend,body.hide .sc b,body.hide #list .amt,body
 @media(max-width:1199px){.filters{grid-template-columns:minmax(0,1fr)}}
 .fab{left:auto;right:clamp(24px,3vw,48px);translate:none;bottom:28px}
 }
+
+/* ===== detail ringkas ===== */
+.pay{padding:6px 0;gap:8px;font-size:13px}
+.pay .pi br{display:none}.pay .pi b{margin-right:8px}
+.pay img{width:30px;height:30px;border-radius:8px}
+.payform{display:grid;gap:8px}
+.payform .sec{margin:14px 0 0}
+.payform input{padding:9px 12px;font-size:13.5px;min-width:0}
+.payform .row2{gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pbtn{display:flex;gap:8px}.pbtn .btn{flex:1;padding-left:6px;padding-right:6px}
+.prev img{max-height:140px}
+.jdw{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.jdw th{text-align:left;color:var(--mu);font-size:11px;font-weight:600;padding:4px 3px;border-bottom:1px solid var(--bd)}
+.jdw td{padding:6px 3px;border-bottom:1px solid var(--bd);white-space:nowrap}
+.jdw .badge{margin:0;padding:2px 7px;font-size:10.5px}
+.jdw tr.ok td{color:var(--mu)}
+.dcols>div{min-width:0;overflow-x:auto}
+/* desktop: detail & pelanggan memenuhi layar */
+@media(min-width:960px){
+#mDet,#mCust{padding:0;overflow:hidden}
+#mDet .modal,#mCust .modal{max-width:none;width:100%;height:100%;max-height:none;border-radius:0;padding:24px clamp(24px,3vw,48px)}
+.dcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:32px;align-items:start}
+.dcols .sec:first-child{margin-top:0}
+.dcols .photo-big img{max-height:320px;object-fit:contain}
+#mDet .act,#mCust .act{justify-content:flex-end}
+#mDet .act .btn,#mCust .act .btn{flex:none;min-width:150px}
+#custBody{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:10px 16px;align-content:start}
+#custBody>h2,#custBody>.kv,#custBody>.sec,#custBody>details,#custBody>.act{grid-column:1/-1}
+#custBody>.card{margin:0}
+}
 </style>
 </head>
 <body class="locked">
@@ -737,6 +767,7 @@ function openDetail(id,keep){
   if(!keep)payFoto=null;
   $('#dBody').innerHTML=`
     <h2>${esc(d.nama)} <small style="font-weight:400">· ${d.tipe==='piutang'?'Piutang':'Hutang'}</small></h2>
+    <div class="dcols"><div>
     ${tenorOf(d)>1?`<div class="plan"><small>Tagihan per bulan</small><b>${rp(c.sc[0].amt)}</b><small>× ${tenorOf(d)} bulan · ${c.nxt?`Cicilan ${c.nxt.i+1}/${tenorOf(d)}, sisa ${rp(c.nxt.sisa)}`:'Semua cicilan lunas'}</small></div>`:''}
     <div class="kv"><span>No. invoice</span><span>${esc(d.no_invoice)}</span></div>
     <div class="kv"><span>Tanggal</span><span>${fmtD(d.tanggal)}</span></div>
@@ -746,27 +777,29 @@ function openDetail(id,keep){
     <div class="kv"><span>Sisa</span><span><b class="${c.st==='lunas'?'pos':(d.tipe==='piutang'?'pos':'neg')}">${rp(Math.max(0,c.sisa))}</b></span></div>
     ${ketOf(d)?`<div class="kv"><span>Keterangan</span><span>${esc(ketOf(d))}</span></div>`:''}
     ${d.foto_id?`<div class="photo-big"><div class="sec">Foto invoice</div><a href="${esc(photoLink(d.foto_id))}" target="_blank" rel="noopener"><img src="${esc(photoSrc(d.foto_id,1000))}" alt="Foto invoice"></a></div>`:''}
-    ${tenorOf(d)>1?`<div class="sec">Jadwal cicilan</div>${c.sc.map(r=>`<div class="kv"><span>${r.i+1}. ${fmtBln(r.ym)}</span><span>${rp(r.amt)} ${badge(d,c,r)}</span></div>`).join('')}`:''}
+    </div>${tenorOf(d)>1?`<div><div class="sec">Jadwal cicilan</div><table class="jdw"><thead><tr><th>Bulan</th><th>Cicilan (Rp)</th><th>Sisa (Rp)</th><th>Tempo</th></tr></thead><tbody>${(()=>{let left=Number(d.jumlah);return c.sc.map(r=>{left-=r.amt;return`<tr class="${r.lunas?'ok':''}"><td>${r.i+1}. ${BLN[+r.ym.slice(5)-1]} ${r.ym.slice(0,4)}</td><td>${Math.round(r.amt).toLocaleString('id-ID')}</td><td><b>${Math.round(left).toLocaleString('id-ID')}</b></td><td>${r.lunas?'<span class="badge lunas">Lunas</span>':r.due<today()?`<span class="badge telat">Telat ${daysBetween(r.due,today())} hr</span>`:`<span class="badge">${+r.due.slice(8)} ${BLN[+r.due.slice(5,7)-1]}</span>`}</td></tr>`}).join('')})()}</tbody></table></div>`:''}
+    <div>
     <div class="sec">Riwayat pembayaran</div>
     ${ps.length?ps.map(p=>`<div class="pay">
       ${p.foto_id?`<a href="${esc(photoLink(p.foto_id))}" target="_blank" rel="noopener"><img src="${esc(photoSrc(p.foto_id,200))}" alt="Bukti"></a>`:''}
       <div class="pi"><b>${rp(p.jumlah)}</b><br><small>${fmtD(p.tanggal)}${p.catatan?' · '+esc(p.catatan):''}</small></div>
       <button class="edit" data-act="editpay" data-pid="${esc(p.id)}" title="Ubah">✎</button>
       <button class="x" data-act="delpay" data-pid="${esc(p.id)}" title="Hapus">✕</button></div>`).join(''):'<small>Belum ada pembayaran.</small>'}
-    ${(c.st!=='lunas'||editing)?`<div class="sec">${editing?'Ubah pembayaran':'Catat pembayaran'}</div>
+    ${(c.st!=='lunas'||editing)?`<div class="payform"><div class="sec">${editing?'Ubah pembayaran':'Catat pembayaran'}</div>
     <div class="row2">
-      <label>Jumlah <input id="pJml" inputmode="numeric" value="${esc(keepVals.j||'')}" placeholder="${Math.round(c.nxt?c.nxt.sisa:c.sisa).toLocaleString('id-ID')}"></label>
-      <label>Tanggal <input id="pTgl" type="date" value="${esc(keepVals.t||today())}"></label>
+      <input id="pJml" aria-label="Jumlah" inputmode="numeric" value="${esc(keepVals.j||'')}" placeholder="Jumlah ${Math.round(c.nxt?c.nxt.sisa:c.sisa).toLocaleString('id-ID')}">
+      <input id="pTgl" aria-label="Tanggal" type="date" value="${esc(keepVals.t||today())}">
     </div>
-    <label>Catatan <input id="pCat" value="${esc(keepVals.n||'')}" placeholder="Transfer, tunai, dll."></label>
-    <div class="row2">
-      <button class="btn" data-act="payfoto">📷 ${payFoto||(editing&&editing.foto_id)?'Ganti bukti bayar':'Foto bukti bayar'}</button>
-      <button class="btn" data-act="lunasi">${tenorOf(d)>1?'Isi cicilan bulan ini':'Isi sisa penuh'}</button>
+    <input id="pCat" aria-label="Catatan" value="${esc(keepVals.n||'')}" placeholder="Catatan: transfer, tunai, dll.">
+    <div class="pbtn">
+      <button class="btn sm" data-act="payfoto">📷 ${payFoto||(editing&&editing.foto_id)?'Ganti bukti':'Bukti'}</button>
+      <button class="btn sm" data-act="lunasi">${tenorOf(d)>1?'Isi cicilan':'Isi penuh'}</button>
+      <button class="btn sm pri" data-act="addpay">Simpan</button>
     </div>
     ${payFoto?`<div class="prev"><img src="${esc(payFoto)}" alt="Bukti"></div>`:''}
     <input type="file" id="pFile" accept="image/*" hidden>
-    <button class="btn pri" style="width:100%;margin-top:10px" data-act="addpay">${editing?'Simpan perubahan':'Simpan pembayaran'}</button>
-    ${editing?'<button class="btn" style="width:100%;margin-top:8px" data-act="cancelpay">Batal ubah</button>':''}`:''}
+    ${editing?'<button class="btn sm" data-act="cancelpay">Batal ubah</button>':''}</div>`:''}
+    </div></div>
     <div class="act" style="flex-wrap:wrap">
       <button class="btn" data-act="inv">🧾 Invoice</button>
       <button class="btn" data-act="edit">Ubah</button>
