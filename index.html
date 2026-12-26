@@ -422,6 +422,12 @@ input,textarea,select{border-radius:14px}
 #list .card{margin:0;padding:20px}
 #mDet .modal,#mCust .modal{border-radius:0}
 }
+
+/* tombol tutup di atas, jauh dari Hapus */
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-22px;z-index:2;background:var(--card);margin:-22px 0 8px;padding:16px 0 10px}
+.dhead h2{margin:0;min-width:0;overflow-wrap:anywhere}
+.tutup{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:8px 14px;font:700 13px inherit;font-family:inherit;cursor:pointer}
+@media(min-width:960px){#mDet .dhead{top:-24px;margin-top:-24px}}
 </style>
 </head>
 <body class="locked">
@@ -928,7 +934,7 @@ function openDetail(id,keep){
   const keepVals=pre||(keep?{j:$('#pJml')&&$('#pJml').value,t:$('#pTgl')&&$('#pTgl').value,n:$('#pCat')&&$('#pCat').value}:{});pre=null;
   if(!keep)payFoto=null;
   $('#dBody').innerHTML=`
-    <h2>${esc(d.nama)} <small style="font-weight:400">· ${d.tipe==='piutang'?'Piutang':'Hutang'}</small></h2>
+    <div class="dhead"><h2>${esc(d.nama)} <small style="font-weight:400">· ${d.tipe==='piutang'?'Piutang':'Hutang'}</small></h2><button type="button" class="tutup" data-close>✕ Tutup</button></div>
     <div class="dcols"><div>
     ${tenorOf(d)>1?`<div class="plan"><small>Tagihan per bulan</small><b>${rp(c.sc[0].amt)}</b><small>× ${tenorOf(d)} bulan · ${c.nxt?`Cicilan ${c.nxt.i+1}/${tenorOf(d)}, sisa ${rp(c.nxt.sisa)}`:'Semua cicilan lunas'}</small></div>`:''}
     <div class="kv"><span>No. invoice</span><span>${esc(d.no_invoice)}</span></div>
@@ -966,8 +972,7 @@ function openDetail(id,keep){
       <button class="btn" data-act="inv">Invoice</button>
       <button class="btn" data-act="edit">Ubah</button>
       <button class="btn danger" data-act="del">Hapus</button>
-    </div>
-    <div class="act"><button class="btn" data-close>Tutup</button></div>`;
+    </div>`;
   const j=$('#pJml');if(j)numFmt(j);
   openM('#mDet');
 }
