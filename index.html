@@ -278,6 +278,26 @@ body.hide .hero .big,body.hide .legend,body.hide .sc b,body.hide #list .amt,body
 #custBody>h2,#custBody>.kv,#custBody>.sec,#custBody>details,#custBody>.act{grid-column:1/-1}
 #custBody>.card{margin:0}
 }
+
+/* barang di kartu depan */
+#list .card{flex-wrap:wrap;row-gap:10px}
+.items{list-style:none;margin:0;padding:8px 0 0;width:100%;border-top:1px dashed var(--bd)}
+.items li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.items li>span{min-width:0}
+.items em{display:block;font-style:normal;font-weight:700;font-size:13.5px;overflow-wrap:anywhere}
+.items small{display:block;font-size:11.5px}
+.items .val{text-align:right;flex:none}
+.items .val b{display:block;font-size:14px;white-space:nowrap}
+.items .more{color:var(--pri);font-size:12px;font-weight:600}
+body.hide .items b,body.hide .items small{filter:blur(6px)}
+/* jadwal & riwayat */
+.jdw th,.jdw td{padding-left:2px;padding-right:2px;font-size:11.5px}
+.jdw .badge{padding:2px 5px;font-size:10px}
+.jdw .awal td{color:var(--mu)}
+.pay .pi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pay .edit,.pay .x{padding:0 4px;font-size:15px}
+.old summary{cursor:pointer;color:var(--pri);font-weight:600;font-size:12.5px;padding:7px 0}
+.old>div{max-height:180px;overflow:auto}
 </style>
 </head>
 <body class="locked">
@@ -599,7 +619,13 @@ function render(){
       <div class="thumb av" style="font-weight:800;font-size:20px;background:linear-gradient(135deg,hsl(${hue(c.name)} 75% 62%),hsl(${(hue(c.name)+45)%360} 80% 52%))">${esc(c.name.charAt(0).toUpperCase())}</div>
       <div class="mid"><b>${esc(c.name)}</b><small>${c.open.length?`${c.open.length} draf tagihan`:'Semua lunas'} · ${new Set(c.g.map(x=>x.d.id)).size} catatan</small><div class="bar"><i style="width:${c.pct}%"></i></div></div>
       <div class="rt"><b class="amt ${c.open.length?cls:'pos'}">${rp(c.open.length?Math.abs(val):c.totAmt)}</b><small>${lbl}</small><br>${c.first?badge(c.first.d,c.first.c,c.first.r):'<span class="badge lunas">Lunas</span>'}</div>
+      ${itemList(c.g)}
     </article>`}).join(''):`<div class="empty">${fStat==='aktif'&&debts.length?'Semua tagihan sudah lunas 🎉':'Belum ada catatan.<br>Tekan <b>＋ Catat</b> untuk menambah.'}</div>`;
+}
+function itemList(rows){
+  const m=new Map();rows.forEach(x=>m.set(x.d.id,x));
+  const all=[...m.values()].sort((a,b)=>(a.c.st==='lunas')-(b.c.st==='lunas'));
+  return `<ul class="items">${all.slice(0,3).map(({d,c})=>`<li><span><em>${esc(ketOf(d)||'Tanpa keterangan')}</em><small>Total ${rp(d.jumlah)}${tenorOf(d)>1?` · ${tenorOf(d)}× ${rp(c.sc[0].amt)}`:''}</small></span><span class="val"><b class="${c.st==='lunas'?'pos':d.tipe==='piutang'?'pos':'neg'}">${c.st==='lunas'?'Lunas':rp(c.sisa)}</b><small>${c.st==='lunas'?'':'sisa '+(d.tipe==='piutang'?'piutang':'hutang')}</small></span></li>`).join('')}${all.length>3?`<li class="more">+${all.length-3} barang lainnya</li>`:''}</ul>`;
 }
 const ckey=d=>String(d.nama).trim().toLowerCase();
 let lastList=[],curCust=null;
@@ -607,7 +633,7 @@ function cardHtml({d,c,r}){
   const pct=r.amt?Math.min(100,Math.max(0,r.paid/r.amt*100)):0;
   return `<article class="card" data-id="${esc(d.id)}">
     <div class="thumb">${d.foto_id?`<img loading="lazy" src="${esc(photoSrc(d.foto_id,200))}" alt="">`:'🧾'}</div>
-    <div class="mid"><b>${esc(d.no_invoice)}</b><small>${r.n>1?`Cicilan ${r.i+1}/${r.n}`:fmtD(d.tanggal)} · ${d.tipe==='piutang'?'Piutang':'Hutang'}</small><div class="bar"><i style="width:${pct}%"></i></div></div>
+    <div class="mid"><b>${esc(d.no_invoice)}</b><small>${r.n>1?`Cicilan ${r.i+1}/${r.n}`:fmtD(d.tanggal)} · ${d.tipe==='piutang'?'Piutang':'Hutang'}</small>${r.n>1?`<small>Sisa hutang setelah ini: <b style="display:inline;font-size:12px">${rp(c.sc.slice(r.i+1).reduce((a,x)=>a+x.amt,0))}</b></small>`:''}<div class="bar"><i style="width:${pct}%"></i></div></div>
     <div class="rt"><b class="amt ${d.tipe==='piutang'?'pos':'neg'}">${rp(r.lunas?r.amt:r.sisa)}</b><br>${badge(d,c,r)}</div>
   </article>`}
 function monthGroups(rows){
@@ -777,14 +803,14 @@ function openDetail(id,keep){
     <div class="kv"><span>Sisa</span><span><b class="${c.st==='lunas'?'pos':(d.tipe==='piutang'?'pos':'neg')}">${rp(Math.max(0,c.sisa))}</b></span></div>
     ${ketOf(d)?`<div class="kv"><span>Keterangan</span><span>${esc(ketOf(d))}</span></div>`:''}
     ${d.foto_id?`<div class="photo-big"><div class="sec">Foto invoice</div><a href="${esc(photoLink(d.foto_id))}" target="_blank" rel="noopener"><img src="${esc(photoSrc(d.foto_id,1000))}" alt="Foto invoice"></a></div>`:''}
-    </div>${tenorOf(d)>1?`<div><div class="sec">Jadwal cicilan</div><table class="jdw"><thead><tr><th>Bulan</th><th>Cicilan (Rp)</th><th>Sisa (Rp)</th><th>Tempo</th></tr></thead><tbody>${(()=>{let left=Number(d.jumlah);return c.sc.map(r=>{left-=r.amt;return`<tr class="${r.lunas?'ok':''}"><td>${r.i+1}. ${BLN[+r.ym.slice(5)-1]} ${r.ym.slice(0,4)}</td><td>${Math.round(r.amt).toLocaleString('id-ID')}</td><td><b>${Math.round(left).toLocaleString('id-ID')}</b></td><td>${r.lunas?'<span class="badge lunas">Lunas</span>':r.due<today()?`<span class="badge telat">Telat ${daysBetween(r.due,today())} hr</span>`:`<span class="badge">${+r.due.slice(8)} ${BLN[+r.due.slice(5,7)-1]}</span>`}</td></tr>`}).join('')})()}</tbody></table></div>`:''}
+    </div>${tenorOf(d)>1?`<div><div class="sec">Jadwal cicilan</div><table class="jdw"><thead><tr><th>Bulan</th><th>Cicilan</th><th>Dibayar</th><th>Sisa hutang</th><th>Tempo</th></tr></thead><tbody><tr class="awal"><td colspan="3">Total awal</td><td><b>${Math.round(d.jumlah).toLocaleString('id-ID')}</b></td><td></td></tr>${(()=>{let left=Number(d.jumlah);const f=n=>Math.round(n).toLocaleString('id-ID');return c.sc.map(r=>{left-=r.amt;return`<tr class="${r.lunas?'ok':''}"><td>${r.i+1}. ${BLN[+r.ym.slice(5)-1]} ${r.ym.slice(2,4)}</td><td>${f(r.amt)}</td><td>${r.paid?f(r.paid):'–'}</td><td><b>${f(left)}</b></td><td>${r.lunas?'<span class="badge lunas">Lunas</span>':r.due<today()?`<span class="badge telat">Telat ${daysBetween(r.due,today())} hr</span>`:`<span class="badge">${+r.due.slice(8)} ${BLN[+r.due.slice(5,7)-1]}</span>`}</td></tr>`}).join('')})()}</tbody></table></div>`:''}
     <div>
-    <div class="sec">Riwayat pembayaran</div>
-    ${ps.length?ps.map(p=>`<div class="pay">
+    <div class="sec">Riwayat pembayaran${ps.length?` <small>· ${ps.length}× · ${rp(c.paid)}</small>`:''}</div>
+    ${ps.length?(()=>{const row=p=>`<div class="pay">
       ${p.foto_id?`<a href="${esc(photoLink(p.foto_id))}" target="_blank" rel="noopener"><img src="${esc(photoSrc(p.foto_id,200))}" alt="Bukti"></a>`:''}
       <div class="pi"><b>${rp(p.jumlah)}</b><br><small>${fmtD(p.tanggal)}${p.catatan?' · '+esc(p.catatan):''}</small></div>
       <button class="edit" data-act="editpay" data-pid="${esc(p.id)}" title="Ubah">✎</button>
-      <button class="x" data-act="delpay" data-pid="${esc(p.id)}" title="Hapus">✕</button></div>`).join(''):'<small>Belum ada pembayaran.</small>'}
+      <button class="x" data-act="delpay" data-pid="${esc(p.id)}" title="Hapus">✕</button></div>`,nw=ps.slice().reverse();return nw.slice(0,2).map(row).join('')+(nw.length>2?`<details class="old"${editing?' open':''}><summary>Lihat ${nw.length-2} pembayaran lainnya</summary><div>${nw.slice(2).map(row).join('')}</div></details>`:'')})():'<small>Belum ada pembayaran.</small>'}
     ${(c.st!=='lunas'||editing)?`<div class="payform"><div class="sec">${editing?'Ubah pembayaran':'Catat pembayaran'}</div>
     <div class="row2">
       <input id="pJml" aria-label="Jumlah" inputmode="numeric" value="${esc(keepVals.j||'')}" placeholder="Jumlah ${Math.round(c.nxt?c.nxt.sisa:c.sisa).toLocaleString('id-ID')}">
