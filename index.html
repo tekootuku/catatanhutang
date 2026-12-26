@@ -365,6 +365,63 @@ html[data-theme="dark"] .banner{background:transparent;color:var(--mu)}
 html{color-scheme:light}
 html[data-theme="dark"]{color-scheme:dark}
 @media(max-width:420px){.hbtn{gap:5px}.ic{width:36px;height:36px}.wmk{width:150px;height:24px}}
+
+/* ===== tema kekinian: bento + lime ===== */
+:root{--bg:#eef0ea;--card:#fff;--tx:#10120d;--mu:#6d7265;--bd:#e2e5da;--pri:#10120d;--grad:#10120d;--ok:#3f7d12;--okbg:#eaf8d6;--bad:#d63a52;--badbg:#ffe5e9;--g1:#10120d;--g2:#10120d;--g3:#10120d;--r:24px;--ac:#c8f545;--ink:#10120d}
+html[data-theme="dark"]{--bg:#0b0c09;--card:#161813;--tx:#f2f4ec;--mu:#959a8b;--bd:#272a21;--pri:#c8f545;--grad:#c8f545;--ok:#a9e34b;--okbg:#1f2a10;--bad:#ff7b8e;--badbg:#321a1f;--g1:#f2f4ec;--g2:#f2f4ec;--g3:#c8f545}
+.ic{background:var(--card);border:0;border-radius:14px}
+#modeTag::before{width:7px;height:7px;background:#7fbf1f}
+.banner{border:0;background:var(--card);border-radius:14px}
+.greet b{font-size:26px;font-weight:800;letter-spacing:-.04em}
+.sum{gap:10px}
+.hero{background:var(--ac);color:var(--ink);border-radius:32px;padding:22px}
+.hero small,.legend{color:rgba(16,18,13,.65)}
+.hero small{font-weight:700}
+.hero .big{font-weight:800;letter-spacing:-.055em;font-size:clamp(30px,10vw,46px);margin:8px 0 18px}
+.peek{background:var(--ink);color:#fff;border:0;border-radius:99px;padding:6px 14px;font-weight:600}
+.ratio{height:10px}
+.ratio i{background:rgba(16,18,13,.15)}.ratio i.a{background:var(--ink)}.ratio i.b{background:#ff6b81}
+.hero .chip{background:rgba(16,18,13,.08);color:var(--ink);padding:6px 13px;font-weight:700}
+.hero .chip.alert{background:var(--ink);color:#fff}
+.sc{background:var(--card);border:0;border-radius:24px;padding:16px}
+.sc.out{background:#10120d;color:#fff}.sc.out small{color:#a9ae9f}
+html[data-theme="dark"] .sc.out{background:#f2f4ec;color:#10120d}
+html[data-theme="dark"] .sc.out small{color:#5d6256}
+.sc.on{box-shadow:0 0 0 3px var(--ac),0 0 0 5px var(--ink)}
+.sc small{font-weight:600}
+.sc b{font-weight:800;letter-spacing:-.035em;font-size:clamp(14px,4.4vw,21px);margin-top:8px}
+#q{background-color:var(--card);border:0;border-radius:99px}
+.filters #segTipe{background:var(--card);border:0;border-radius:99px;padding:5px;gap:4px}
+.filters #segTipe button{border:0;margin:0;border-radius:99px;font-weight:700}
+.filters #segTipe button.on{background:var(--ink);color:#fff}
+html[data-theme="dark"] .filters #segTipe button.on{background:var(--ac);color:var(--ink)}
+.fline .seg button{background:var(--card);border:0;padding:7px 14px;font-weight:600}
+.fline .seg button.on{background:var(--ac);color:var(--ink)}
+.ltitle b{font-size:19px;font-weight:800;letter-spacing:-.03em}
+#list .card{background:var(--card);border:0;border-radius:26px;padding:18px;margin-bottom:10px}
+.card:hover{transform:translateY(-3px)}
+.thumb.av{background:var(--ac);color:var(--ink);font-weight:800;border-radius:16px;width:46px;height:46px}
+.mid b{font-weight:800;letter-spacing:-.02em}
+.rt .amt,.items .val b,.plan b{font-weight:800;letter-spacing:-.03em}
+.badge,.badge.lunas,.badge.telat{padding:3px 10px;font-weight:700;background:var(--bg)}
+.badge.lunas{background:var(--okbg)}.badge.telat{background:var(--badbg)}
+.bar{height:6px}
+.bar i{background:var(--pri)}
+.items{background:var(--bg);border:0;border-radius:18px;padding:6px 14px}
+.items em{font-weight:700}
+.fab{background:var(--ac);color:var(--ink);font-weight:800;padding:16px 30px;box-shadow:0 12px 28px -10px rgba(16,18,13,.45)}
+input,textarea,select{border-radius:14px}
+.btn{border-radius:99px;font-weight:700}
+.btn.pri{background:var(--ac);color:var(--ink);border:0}
+.plan{background:var(--ac);color:var(--ink);border-radius:22px}
+.empty{background:var(--card);border-radius:26px}
+.modal,.lcard{border-radius:30px 30px 0 0}.lcard{border-radius:30px}
+@media(min-width:960px){
+.app>header{border-bottom:0}
+#list{gap:14px}
+#list .card{margin:0;padding:20px}
+#mDet .modal,#mCust .modal{border-radius:0}
+}
 </style>
 </head>
 <body class="locked">
@@ -374,12 +431,12 @@ html[data-theme="dark"]{color-scheme:dark}
     <div class="brand"><div><h1 aria-label="Catatan Hutang"><svg class="wmk" aria-hidden="true"><use href="#wm"/></svg></h1><small id="modeTag"></small></div></div>
     <div class="hbtn">
       <button class="ic" id="btnTheme" type="button"></button>
-      <button class="ic" id="btnSync" title="Sinkron ulang">⟳</button>
-      <button class="ic" id="btnSet" title="Pengaturan">⚙</button>
+      <button class="ic" id="btnSync" title="Sinkron ulang" aria-label="Sinkron ulang"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg></button>
+      <button class="ic" id="btnSet" title="Pengaturan" aria-label="Pengaturan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
       <button class="ic" id="btnOut" title="Keluar" aria-label="Keluar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button>
     </div>
   </header>
-  <div class="banner" id="banner" hidden>Mode demo: data hanya tersimpan di browser ini. Buka ⚙ untuk menghubungkan ke Google Spreadsheet.</div>
+  <div class="banner" id="banner" hidden>Mode demo: data hanya tersimpan di browser ini. Buka Pengaturan untuk menghubungkan ke Google Spreadsheet.</div>
   <aside class="side">
   <div class="greet"><div><b id="greet"></b><small class="mu" id="hari"></small></div></div>
   <section class="sum" id="sum"></section>
@@ -776,7 +833,7 @@ function setTheme(t,save){
   const dark=t==='dark',b=$('#btnTheme'),label=dark?'Ganti ke mode terang':'Ganti ke mode gelap';
   b.innerHTML=SVG(dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>':'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>');
   b.title=label;b.setAttribute('aria-label',label);
-  document.querySelector('meta[name="theme-color"]').content=dark?'#0e0e0e':'#fafaf9';
+  document.querySelector('meta[name="theme-color"]').content=dark?'#0b0c09':'#eef0ea';
   if(save)try{localStorage.setItem('ch_theme',t)}catch(e){}
 }
 setTheme(document.documentElement.dataset.theme);
