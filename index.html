@@ -427,7 +427,11 @@ input,textarea,select{border-radius:14px}
 .dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-22px;z-index:2;background:var(--card);margin:-22px 0 8px;padding:16px 0 10px}
 .dhead h2{margin:0;min-width:0;overflow-wrap:anywhere}
 .tutup{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:8px 14px;font:700 13px inherit;font-family:inherit;cursor:pointer}
-@media(min-width:960px){#mDet .dhead{top:-24px;margin-top:-24px}}
+@media(min-width:960px){#mDet .dhead,#mCust .dhead{top:-24px;margin-top:-24px}#custBody>.dhead{grid-column:1/-1}}
+/* HP: tinggi mengikuti layar yang benar-benar terlihat, agar tombol Tutup tidak terpotong */
+@media(max-width:959px){
+.modal{max-height:92vh;max-height:92dvh;padding-bottom:calc(22px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+}
 </style>
 </head>
 <body class="locked">
@@ -800,14 +804,13 @@ function openCust(k,keep){
   const rows=lastList.filter(x=>ckey(x.d)===k);
   if(!rows.length){closeM('#mCust');return}
   const open=rows.filter(x=>!x.r.lunas),pos=open.filter(x=>x.d.tipe==='piutang').reduce((a,x)=>a+x.r.sisa,0),neg=open.filter(x=>x.d.tipe==='hutang').reduce((a,x)=>a+x.r.sisa,0);
-  $('#custBody').innerHTML=`<h2>${esc(rows[0].d.nama.trim())}</h2>
+  $('#custBody').innerHTML=`<div class="dhead"><h2>${esc(rows[0].d.nama.trim())}</h2><button type="button" class="tutup" data-close>✕ Tutup</button></div>
     ${pos?`<div class="kv"><span>Piutang (ke saya)</span><span><b class="pos">${rp(pos)}</b></span></div>`:''}
     ${neg?`<div class="kv"><span>Hutang (saya)</span><span><b class="neg">${rp(neg)}</b></span></div>`:''}
     ${!open.length?'<div class="kv"><span>Status</span><span><b class="pos">Semua lunas</b></span></div>':''}
     <div class="sec">Catatan hutang</div>
     ${debtCards(rows)}
-    <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;font-size:14px;padding:6px 0">Tagihan per bulan</summary>${monthGroups(rows)}</details>
-    <div class="act"><button class="btn" data-close>Tutup</button></div>`;
+    <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;font-size:14px;padding:6px 0">Tagihan per bulan</summary>${monthGroups(rows)}</details>`;
   openM('#mCust');
 }
 
