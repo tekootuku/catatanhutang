@@ -1,1190 +1,325 @@
 <!doctype html>
 <html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#5b5bf0">
-<title>Catatan Hutang</title>
-<script>
-(function(){var t;try{t=localStorage.getItem('ch_theme')}catch(e){}
-if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-document.documentElement.dataset.theme=t})();
-</script>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%20width=%22256%22%20height=%22256%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%234f46e5%22/%3E%3Cstop%20offset=%22.55%22%20stop-color=%22%237c3aed%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23c026d3%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2218%22%20fill=%22url%28%23g%29%22/%3E%3Cpath%20d=%22M20%2012h18l10%2010v26a4%204%200%200%201-4%204H20a4%204%200%200%201-4-4V16a4%204%200%200%201%204-4z%22%20fill=%22%23fff%22/%3E%3Cpath%20d=%22M38%2012v6a4%204%200%200%200%204%204h6z%22%20fill=%22%23c4b5fd%22/%3E%3Crect%20x=%2222%22%20y=%2228%22%20width=%2216%22%20height=%223%22%20rx=%221.5%22%20fill=%22%23c4b5fd%22/%3E%3Crect%20x=%2222%22%20y=%2235%22%20width=%2211%22%20height=%223%22%20rx=%221.5%22%20fill=%22%23ddd6fe%22/%3E%3Crect%20x=%2222%22%20y=%2242%22%20width=%228%22%20height=%223%22%20rx=%221.5%22%20fill=%22%23ddd6fe%22/%3E%3Ccircle%20cx=%2246%22%20cy=%2246%22%20r=%2211%22%20fill=%22%23fbbf24%22%20stroke=%22%237c3aed%22%20stroke-width=%223%22/%3E%3Cg%20fill=%22none%22%20stroke=%22%2378350f%22%20stroke-width=%222.2%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M42.5%2050v-8m0%200-2.5%202.5m2.5-2.5%202.5%202.5%22/%3E%3Cpath%20d=%22M49.5%2042v8m0%200-2.5-2.5m2.5%202.5%202.5-2.5%22/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f5f6fb;--card:#fff;--tx:#12141d;--mu:#7a8194;--bd:#e8eaf2;--pri:#5b5bf0;--pri2:#8b5cf6;--ok:#059669;--okbg:#e6f7f0;--bad:#e11d48;--badbg:#ffe9ee;--warn:#d97706;--r:20px;--sh:0 1px 2px rgba(18,20,29,.04),0 8px 24px -12px rgba(18,20,29,.10);--grad:linear-gradient(135deg,#4f46e5 0%,#7c3aed 55%,#c026d3 100%)}
-html[data-theme="dark"]{--bg:#0b0c12;--card:#15171f;--tx:#f1f2f7;--mu:#8e95a8;--bd:#242836;--pri:#8083ff;--pri2:#a78bfa;--ok:#34d399;--okbg:#0f2a22;--bad:#fb7185;--badbg:#321820;--warn:#fbbf24;--sh:0 8px 24px -14px rgba(0,0,0,.6)}
-
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--tx);font:14.5px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;min-height:100vh}
-body::before{content:"";position:fixed;inset:0 0 auto 0;height:340px;background:radial-gradient(60% 100% at 85% 0,rgba(124,58,237,.16),transparent 70%),radial-gradient(50% 90% at 5% 0,rgba(79,70,229,.14),transparent 70%);pointer-events:none;z-index:0}
-.app{max-width:760px;margin:0 auto;padding:0 16px 120px;position:relative;z-index:1}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px 0 14px}
-h1{font-size:24px;margin:0;font-weight:800;letter-spacing:-.6px}
-small,.mu{color:var(--mu)}
-#modeTag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;margin-top:2px}
-#modeTag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--okbg)}
-.hbtn{display:flex;gap:8px}
-.ic{width:42px;height:42px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:18px;cursor:pointer;box-shadow:var(--sh);transition:transform .15s,background .15s}
-.ic:hover{background:var(--bg)}.ic:active{transform:scale(.92)}
-.banner{background:linear-gradient(135deg,#fff7e0,#ffeec2);color:#7a5200;border:0;border-radius:16px;padding:12px 14px;margin:2px 0 12px;font-size:13px}
-html[data-theme="dark"] .banner{background:#2b2410;color:#f3d98b}
-
-.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 18px}
-.hero{grid-column:1/3;background:var(--grad);color:#fff;border-radius:26px;padding:20px 20px 18px;position:relative;overflow:hidden;box-shadow:0 18px 36px -16px rgba(91,91,240,.6)}
-.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
-.hero::before{width:190px;height:190px;right:-50px;top:-80px}
-.hero::after{width:120px;height:120px;right:50px;bottom:-70px;background:rgba(255,255,255,.08)}
-.hero small{color:rgba(255,255,255,.78);font-size:12.5px;font-weight:500}
-.hero .big{display:block;font-size:32px;font-weight:800;letter-spacing:-1px;margin:4px 0 12px;position:relative}
-.hero .chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:99px;padding:5px 12px;font-size:12px;font-weight:600;position:relative}
-.hero .chip.alert{background:rgba(255,255,255,.95);color:#be123c}
-.sc{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}
-.sc .ico{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:15px;font-weight:700;margin-bottom:10px}
-.sc.in .ico{background:var(--okbg);color:var(--ok)}.sc.out .ico{background:var(--badbg);color:var(--bad)}
-.sc small{display:block;font-size:12px;font-weight:500}
-.sc b{font-size:17px;display:block;margin-top:2px;letter-spacing:-.3px;font-weight:700}
-.pos{color:var(--ok)}.neg{color:var(--bad)}.wrn{color:var(--warn)}
-.filters{display:grid;gap:10px;margin-bottom:14px}
-.seg{display:flex;background:color-mix(in srgb,var(--mu) 12%,transparent);border-radius:14px;padding:4px;gap:2px;overflow-x:auto;scrollbar-width:none}
-.seg::-webkit-scrollbar{display:none}
-.seg button{flex:1;border:0;background:none;color:var(--mu);padding:9px 10px;border-radius:11px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .18s}
-.seg button.on{background:var(--card);color:var(--pri);box-shadow:0 2px 8px rgba(18,20,29,.12)}
-input,textarea,select{width:100%;padding:12px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);font:inherit;transition:border-color .15s,box-shadow .15s}
-input:focus,textarea:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 18%,transparent)}
-#q{padding-left:40px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%237a8194' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 13px center;box-shadow:var(--sh)}
-.card{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:14px;margin-bottom:10px;box-shadow:var(--sh);cursor:pointer;transition:transform .15s,box-shadow .2s;animation:up .35s both}
-.card:hover{transform:translateY(-2px);box-shadow:0 14px 28px -14px rgba(18,20,29,.22)}
-.card:active{transform:scale(.985)}
-@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.thumb{width:52px;height:52px;border-radius:17px;background:var(--bg);border:1px solid var(--bd);flex:none;overflow:hidden;display:grid;place-items:center;font-size:22px}
-.thumb.av{border:0;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.2)}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.mid{flex:1;min-width:0}
-.mid b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:15px}
-.mid small{display:block;font-size:12px;margin-top:1px}
-.bar{height:6px;background:color-mix(in srgb,var(--mu) 16%,transparent);border-radius:9px;margin-top:9px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--grad);border-radius:9px}
-.rt{text-align:right;flex:none}
-.rt .amt{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.3px}
-.rt small{font-size:11px}
-.badge{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:99px;margin-top:5px;background:color-mix(in srgb,var(--mu) 13%,transparent);color:var(--mu)}
-.badge.telat{color:var(--bad);background:var(--badbg)}
-.badge.lunas{color:var(--ok);background:var(--okbg)}
-.empty{text-align:center;padding:56px 10px;color:var(--mu)}
-.fab{position:fixed;right:max(18px,calc(50% - 362px));bottom:22px;background:var(--grad);color:#fff;border:0;border-radius:99px;padding:16px 24px;font:700 15px "Plus Jakarta Sans",system-ui,sans-serif;box-shadow:0 14px 28px -8px rgba(91,91,240,.65);cursor:pointer;z-index:5;transition:transform .15s}
-.fab:hover{transform:translateY(-2px)}.fab:active{transform:scale(.95)}
-.modal-bg{position:fixed;inset:0;background:rgba(10,12,20,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;z-index:20;overflow:auto;animation:fade .2s}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-@media(min-width:700px){.modal-bg{align-items:center;padding:20px}}
-.modal{background:var(--card);width:100%;max-width:520px;border-radius:28px 28px 0 0;padding:22px 20px;max-height:94vh;overflow:auto;animation:sheet .3s cubic-bezier(.2,.9,.3,1)}
-@keyframes sheet{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
-@media(min-width:700px){.modal{border-radius:28px}}
-.modal.wide{max-width:680px}
-.modal h2{margin:0 0 14px;font-size:19px;font-weight:800;letter-spacing:-.4px}
-label{display:block;font-size:12.5px;font-weight:600;color:var(--mu);margin:0 0 12px}
-label>input,label>textarea{margin-top:6px;color:var(--tx);font-weight:400}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.act{display:flex;gap:10px;margin-top:16px}
-.act .btn{flex:1}
-.btn{padding:13px 16px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:700 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;text-align:center;text-decoration:none;display:inline-block;transition:transform .12s,background .15s}
-.btn:hover{background:var(--bg)}.btn:active{transform:scale(.97)}
-.btn.pri{background:var(--grad);border:0;color:#fff;box-shadow:0 8px 18px -8px rgba(91,91,240,.7)}
-.btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
-.btn.sm{padding:8px 12px;font-size:13px;border-radius:11px}
-.prev{margin:6px 0 8px}
-.prev img{max-width:100%;max-height:220px;border-radius:16px;border:1px solid var(--bd);display:block}
-.kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--bd);gap:12px}
-.kv span:first-child{color:var(--mu)}
-.kv span:last-child{text-align:right;font-weight:600}
-.pay{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
-.pay .pi{flex:1;min-width:0}
-.pay img{width:40px;height:40px;border-radius:10px;object-fit:cover;border:1px solid var(--bd)}
-.x{border:0;background:none;color:var(--bad);font-size:18px;cursor:pointer}
-.sec{margin:20px 0 6px;font-weight:800;font-size:14px}
-.photo-big img{width:100%;border-radius:16px;border:1px solid var(--bd);margin-top:6px}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#12141d;color:#fff;padding:12px 18px;border-radius:16px;font-size:14px;font-weight:500;z-index:50;max-width:90%;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.3)}
-#toast.err{background:#be123c}
-#busy{position:fixed;inset:0;background:rgba(0,0,0,.25);backdrop-filter:blur(3px);display:grid;place-items:center;z-index:60}
-#busy div{background:var(--card);padding:14px 22px;border-radius:16px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.25)}
-/* invoice */
-.paper{background:#fff;color:#111;border:1px solid #ddd;border-radius:6px;padding:26px;font-size:14px;position:relative;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.paper .mu,.paper small{color:#666}
-.paper h1{font-size:28px;letter-spacing:2px;margin:0}
-.inv-h{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid #111;padding-bottom:12px}
-.inv-r{text-align:right;font-size:13px}
-.inv-p{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
-.inv-p small{display:block;font-size:11px;letter-spacing:1px}
-.paper table{width:100%;border-collapse:collapse;margin:8px 0}
-.paper th{text-align:left;font-size:12px;border-bottom:1px solid #111;padding:6px 4px}
-.paper td{padding:7px 4px;border-bottom:1px solid #eee;vertical-align:top}
-.paper td:last-child,.paper th:last-child{text-align:right;white-space:nowrap}
-.paper tr.tot td{border-top:2px solid #111;font-weight:700;font-size:16px}
-.stamp{position:absolute;right:30px;top:95px;border:4px solid #15803d;color:#15803d;font-weight:800;font-size:26px;padding:2px 14px;transform:rotate(-12deg);border-radius:8px;opacity:.75}
-.lamp{margin-top:16px}
-.lamp img{max-width:100%;max-height:420px;border:1px solid #ddd;border-radius:8px;display:block;margin-top:6px}
-.foot{margin-top:18px;font-size:12px;color:#888;text-align:center}
-.mhead{display:flex;justify-content:space-between;align-items:baseline;margin:20px 4px 10px;font-size:11.5px;font-weight:700;color:var(--mu);letter-spacing:.8px}
-.mhead b{color:var(--tx);font-weight:800}
-.mhead:first-child{margin-top:4px}
-.plan{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:12px 14px;margin:0 0 8px;text-align:center}
-.plan small{display:block;font-size:12px}
-.plan b{display:block;font-size:24px;margin:2px 0;font-weight:800}
-.edit{border:0;background:none;color:var(--pri);font-size:16px;cursor:pointer}
-.draft{display:inline-block;font-size:12px;letter-spacing:2px;font-weight:700;color:#b45309;border:2px dashed #b45309;border-radius:6px;padding:1px 8px;margin-left:8px;vertical-align:middle}
-
-/* kategori minimalis */
-.filters{gap:12px}
-.filters .seg{background:none;border-radius:0;padding:0;gap:18px;overflow-x:auto}
-.filters .seg button{flex:none;padding:6px 0;border-radius:0;font-size:14px;font-weight:600;color:var(--mu);border-bottom:2px solid transparent;box-shadow:none}
-.filters .seg button.on{background:none;box-shadow:none;color:var(--tx);border-bottom-color:var(--pri)}
-.filters #segTipe{border-bottom:1px solid var(--bd)}
-.filters #segTipe button{padding:8px 0;margin-bottom:-1px}
-.fline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.fline .seg{gap:6px}
-.fline .seg button{padding:5px 12px;font-size:12.5px;font-weight:600;border:1px solid var(--bd);border-radius:99px;background:none}
-.fline .seg button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
-.fline::after{content:none}
-.fline #segStat{padding-right:10px;border-right:1px solid var(--bd)}
-
-/* login admin */
-body.locked .app,body.locked .fab{display:none}
-.login{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:var(--bg);overflow:auto}
-.login::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 85% 0,rgba(124,58,237,.25),transparent 70%),radial-gradient(60% 50% at 0 100%,rgba(79,70,229,.22),transparent 70%);pointer-events:none}
-.lcard{position:relative;width:100%;max-width:380px;background:var(--card);border:1px solid var(--bd);border-radius:28px;padding:28px 24px 24px;box-shadow:0 30px 60px -24px rgba(18,20,29,.35);animation:sheet .35s cubic-bezier(.2,.9,.3,1)}
-.logo{width:56px;height:56px;border-radius:18px;background:var(--grad);display:grid;place-items:center;font-size:26px;margin-bottom:16px;box-shadow:0 12px 24px -10px rgba(91,91,240,.7)}
-.lcard h2{margin:0 0 4px;font-size:22px;font-weight:800;letter-spacing:-.5px}
-.lcard p{margin:0 0 20px;font-size:13px}
-.pw{position:relative;margin-top:6px}
-.pw input{padding-right:46px}
-.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;color:var(--mu);cursor:pointer;display:grid;place-items:center;border-radius:10px}
-.eye:hover{color:var(--tx)}
-.chk{display:flex;align-items:center;gap:8px;font-weight:500;cursor:pointer;margin:2px 0 12px}
-.chk input{width:auto;margin:0;accent-color:var(--pri)}
-.lerr{background:var(--badbg);color:var(--bad);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;margin:0 0 8px}
-.lcard .act{margin-top:6px}
-
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
-.lg{width:44px;height:44px;flex:none;filter:drop-shadow(0 8px 14px rgba(91,91,240,.35))}
-.biglg{width:64px;height:64px;margin-bottom:16px}
-.brand h1{font-size:24px;line-height:1.15;letter-spacing:-.8px}
-
-.gt{background:linear-gradient(90deg,#4f46e5,#7c3aed 60%,#c026d3);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-html[data-theme="dark"] .gt{background:linear-gradient(90deg,#8083ff,#a78bfa 60%,#e879f9);-webkit-background-clip:text;background-clip:text}
-
-.lbrand{margin-bottom:20px}
-.lbrand .biglg{margin:0;width:56px;height:56px}
-.wm{font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1.1;margin-bottom:18px}
-.lcard h2{font-size:17px;font-weight:700;letter-spacing:-.2px}
-
-:root{--g1:#4f46e5;--g2:#7c3aed;--g3:#c026d3}
-html[data-theme="dark"]{--g1:#8083ff;--g2:#a78bfa;--g3:#e879f9}
-
-.wmk{display:block;height:27px;width:169.2px;color:var(--tx);max-width:100%}
-.wmk.big{height:42px;width:263.2px;margin:0 0 20px -5px}
-.brand h1{margin:0 0 0 -3px;line-height:0}
-@media(max-width:380px){.hero .big{font-size:27px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* ===== tampilan modern ===== */
-:root{--bg:#f4f4f8;--bd:#e9e9f1;--r:22px;--sh:0 1px 2px rgba(20,20,45,.04),0 10px 30px -18px rgba(20,20,45,.22)}
-html[data-theme="dark"]{--bg:#09090f;--card:#14141d;--bd:#23232f;--sh:0 12px 30px -18px rgba(0,0,0,.8)}
-
-.app{max-width:720px;padding-bottom:130px}
-header{padding:20px 0 6px}
-.ic{border-radius:50%;width:40px;height:40px}
-.greet{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:14px 2px 12px}
-.greet b{display:block;font-size:19px;font-weight:800;letter-spacing:-.5px}
-.greet small{font-size:12.5px}
-.sum{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:0 0 22px}
-.hero{background:radial-gradient(90% 120% at 100% 0,#c026d3 0,transparent 55%),radial-gradient(90% 130% at 0 100%,#2563eb 0,transparent 55%),#3b22a8;border-radius:30px;padding:22px}
-.hero::before,.hero::after{display:none}
-.htop{display:flex;justify-content:space-between;align-items:center}
-.peek{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:99px;padding:5px 12px;font:600 12px inherit;font-family:inherit;cursor:pointer}
-.hero .big{font-size:clamp(28px,9vw,40px);margin:8px 0 16px;font-variant-numeric:tabular-nums}
-.ratio{display:flex;gap:3px;height:8px;margin-bottom:8px}
-.ratio i{border-radius:9px;background:rgba(255,255,255,.22)}
-.ratio i.a{background:#6ee7b7}.ratio i.b{background:#fda4af}
-.legend{display:flex;justify-content:space-between;font-size:11.5px;color:rgba(255,255,255,.8);margin-bottom:14px}
-.sc{text-align:left;color:var(--tx);font:inherit;cursor:pointer;display:grid;grid-template-columns:auto 1fr;column-gap:11px;align-items:center;padding:14px;transition:transform .15s,border-color .15s}
-.sc:hover{transform:translateY(-2px)}
-.sc.on{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 18%,transparent)}
-.sc .ico{grid-row:1/3;margin:0;width:38px;height:38px;border-radius:50%}
-.sc b{font-size:clamp(13.5px,4vw,17px);font-variant-numeric:tabular-nums}
-.filters{gap:10px}
-#q{border-radius:99px;padding-top:13px;padding-bottom:13px;border-color:transparent}
-.filters #segTipe{background:color-mix(in srgb,var(--mu) 12%,transparent);border:0;border-radius:99px;padding:4px;gap:2px}
-.filters #segTipe button{flex:1;margin:0;padding:9px;border:0;border-radius:99px}
-.filters #segTipe button.on{background:var(--card);box-shadow:var(--sh)}
-.fline{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
-.fline .seg{flex:none;overflow:visible}
-.fline .seg button{background:var(--card)}
-.fline .seg button.on{background:var(--pri);border-color:var(--pri);color:#fff}
-.ltitle{display:flex;justify-content:space-between;align-items:baseline;margin:22px 4px 10px}
-.ltitle b{font-size:16px;font-weight:800;letter-spacing:-.3px}
-.ltitle small{font-size:12px}
-#list .card{padding:15px}
-.thumb.av{border-radius:50%}
-.bar{height:4px}
-.rt .amt,.sc b,.hero .big{white-space:nowrap}
-.empty{background:var(--card);border:1px dashed var(--bd);border-radius:var(--r)}
-.fab{left:50%;right:auto;translate:-50% 0;bottom:calc(20px + env(safe-area-inset-bottom));padding:16px 34px;white-space:nowrap}
-body.hide .hero .big,body.hide .legend,body.hide .sc b,body.hide #list .amt,body.hide #perSum{filter:blur(8px);user-select:none}
-@media(max-width:560px){.sc{grid-template-columns:minmax(0,1fr)}.sc .ico{grid-row:auto;margin-bottom:8px;width:32px;height:32px}.sc b{font-size:clamp(13px,4.2vw,17px)}}
-
-/* ===== desktop layar penuh ===== */
-@media(min-width:960px){
-.app{max-width:none;width:100%;padding:0 clamp(24px,3vw,48px) 110px;display:grid;grid-template-columns:clamp(330px,28vw,440px) minmax(0,1fr);column-gap:clamp(24px,2.5vw,40px);align-content:start}
-.app>header,.app>.banner{grid-column:1/-1}
-.app>header{border-bottom:1px solid var(--bd);padding:18px 0;margin-bottom:8px}
-.side{align-self:start;padding:4px 0 20px}
-@media(min-height:700px){.side{position:sticky;top:0}}
-.mainc{min-width:0;padding-top:18px}
-.sum{margin-bottom:0}
-.hero .big{font-size:clamp(30px,2.8vw,42px)}
-.sc{grid-template-columns:minmax(0,1fr)}
-.sc .ico{grid-row:auto;margin-bottom:10px}
-.filters{grid-template-columns:minmax(0,1fr) minmax(280px,380px);align-items:center;gap:12px 16px}
-.filters>#perRange,.filters>#perSum{grid-column:1/-1}
-.fline{grid-column:1/-1;margin:0;padding:2px 0;flex-wrap:wrap}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:14px;align-items:start}
-#list .card{margin:0;padding:18px}
-#list .empty{grid-column:1/-1;padding:90px 10px}
-@media(max-width:1199px){.filters{grid-template-columns:minmax(0,1fr)}}
-.fab{left:auto;right:clamp(24px,3vw,48px);translate:none;bottom:28px}
-}
-
-/* ===== detail ringkas ===== */
-.pay{padding:6px 0;gap:8px;font-size:13px}
-.pay .pi br{display:none}.pay .pi b{margin-right:8px}
-.pay img{width:30px;height:30px;border-radius:8px}
-.payform{display:grid;gap:8px}
-.payform .sec{margin:14px 0 0}
-.payform input{padding:9px 12px;font-size:13.5px;min-width:0}
-.payform .row2{gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.pbtn{display:flex;gap:8px}.pbtn .btn{flex:1;padding-left:6px;padding-right:6px}
-.prev img{max-height:140px}
-.jdw{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
-.jdw th{text-align:left;color:var(--mu);font-size:11px;font-weight:600;padding:4px 3px;border-bottom:1px solid var(--bd)}
-.jdw td{padding:6px 3px;border-bottom:1px solid var(--bd);white-space:nowrap}
-.jdw .badge{margin:0;padding:2px 7px;font-size:10.5px}
-.jdw tr.ok td{color:var(--mu)}
-.dcols>div{min-width:0;overflow-x:auto}
-/* desktop: detail & pelanggan memenuhi layar */
-@media(min-width:960px){
-#mDet,#mCust{padding:0;overflow:hidden}
-#mDet .modal,#mCust .modal{max-width:none;width:100%;height:100%;max-height:none;border-radius:0;padding:24px clamp(24px,3vw,48px)}
-.dcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:32px;align-items:start}
-.dcols .sec:first-child{margin-top:0}
-.dcols .photo-big img{max-height:320px;object-fit:contain}
-#mDet .act,#mCust .act{justify-content:flex-end}
-#mDet .act .btn,#mCust .act .btn{flex:none;min-width:150px}
-#custBody{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:10px 16px;align-content:start}
-#custBody>h2,#custBody>.kv,#custBody>.sec,#custBody>details,#custBody>.act{grid-column:1/-1}
-#custBody>.card{margin:0}
-}
-
-/* barang di kartu depan */
-#list .card{flex-wrap:wrap;row-gap:10px}
-.items{list-style:none;margin:0;padding:8px 0 0;width:100%;border-top:1px dashed var(--bd)}
-.items li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
-.items li>span{min-width:0}
-.items em{display:block;font-style:normal;font-weight:700;font-size:13.5px;overflow-wrap:anywhere}
-.items small{display:block;font-size:11.5px}
-.items .val{text-align:right;flex:none}
-.items .val b{display:block;font-size:14px;white-space:nowrap}
-.items .more{color:var(--pri);font-size:12px;font-weight:600}
-body.hide .items b,body.hide .items small{filter:blur(6px)}
-/* jadwal & riwayat */
-.jdw th,.jdw td{padding-left:2px;padding-right:2px;font-size:11.5px}
-.jdw .badge{padding:2px 5px;font-size:10px}
-.jdw .awal td{color:var(--mu)}
-.pay .pi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pay .edit,.pay .x{padding:0 4px;font-size:15px}
-.old summary{cursor:pointer;color:var(--pri);font-weight:600;font-size:12.5px;padding:7px 0}
-.old>div{max-height:180px;overflow:auto}
-
-/* ===== elegan & minimalis ===== */
-:root{--bg:#fafaf9;--card:#fff;--tx:#1a1a1a;--mu:#7c7c78;--bd:#e9e9e5;--pri:#1a1a1a;--pri2:#1a1a1a;--grad:#1a1a1a;--ok:#2f7a55;--okbg:#eef5f1;--bad:#b4443c;--badbg:#f9efee;--r:14px;--sh:none;--g1:#1a1a1a;--g2:#1a1a1a;--g3:#1a1a1a;--on:#fff}
-html[data-theme="dark"]{--bg:#0e0e0e;--card:#161616;--tx:#ededeb;--mu:#8f8f8a;--bd:#282828;--pri:#ededeb;--pri2:#ededeb;--grad:#ededeb;--ok:#6fbf95;--okbg:#14241b;--bad:#e2857d;--badbg:#2a1817;--g1:#ededeb;--g2:#ededeb;--g3:#ededeb;--on:#111}
-
-body{background:var(--bg)}
-body::before,.login::before{display:none}
-.ic,.lg{box-shadow:none;filter:none;background:transparent}
-.ic{border-color:var(--bd)}
-.greet b{font-weight:600}
-.hero{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:var(--r);box-shadow:none}
-.hero small,.legend{color:var(--mu)}
-.hero .big{font-weight:600}
-.peek{background:none;border:1px solid var(--bd);color:var(--mu)}
-.ratio{height:3px}
-.ratio i{background:var(--bd)}.ratio i.a{background:var(--ok)}.ratio i.b{background:var(--bad)}
-.hero .chip{background:var(--bg);backdrop-filter:none;font-weight:500}
-.hero .chip.alert{background:var(--badbg);color:var(--bad)}
-.sc .ico{display:none}
-.sc{grid-template-columns:minmax(0,1fr)!important}
-.sc:hover,.card:hover{transform:none;box-shadow:none;border-color:var(--mu)}
-.sc b,.rt .amt,.items em,.items .val b,.ltitle b,.mid b,.sec,.modal h2,.plan b,.kv span:last-child,.kv b,.jdw b,.pay b{font-weight:600}
-.thumb.av{border:1px solid var(--bd);background:var(--bg);color:var(--tx);text-shadow:none;font-weight:500;font-size:17px;width:42px;height:42px;border-radius:50%}
-.bar{height:2px}
-.badge{font-weight:500}
-.filters #segTipe{background:none;border-radius:0;padding:0;gap:0;border-bottom:1px solid var(--bd)}
-.filters #segTipe button{border-radius:0;border-bottom:1px solid transparent;margin-bottom:-1px}
-.filters #segTipe button.on{background:none;box-shadow:none;border-bottom-color:var(--tx)}
-.fline .seg button{background:none;font-weight:500}
-.fline .seg button.on,.seg button.on{color:var(--tx)}
-.fline .seg button.on{background:var(--tx);border-color:var(--tx);color:var(--bg)}
-input,textarea,select,.btn{border-radius:10px}
-#q{border-radius:10px;border-color:var(--bd);box-shadow:none}
-input:focus,textarea:focus{box-shadow:none;border-color:var(--tx)}
-.btn{font-weight:500}
-.btn.pri,.fab{background:var(--tx);color:var(--bg);box-shadow:none}
-.fab{font-weight:500}
-.modal-bg{backdrop-filter:none;-webkit-backdrop-filter:none}
-.modal,.lcard{border-radius:18px 18px 0 0;box-shadow:none}
-.lcard{border-radius:18px}
-.plan{background:none;border-radius:var(--r)}
-@media(min-width:960px){#mDet .modal,#mCust .modal{border-radius:0}}
-/* invoice */
-.paper{border-color:#e9e9e5;border-radius:10px;padding:32px 28px}
-.paper h1{font-size:20px;font-weight:500;letter-spacing:6px}
-.inv-h{border-bottom:1px solid #1a1a1a}
-.paper th{border-bottom-color:#ddd;font-weight:500;color:#666}
-.paper tr.tot td{border-top:1px solid #1a1a1a;font-weight:600}
-.banner{background:transparent;color:var(--mu);border:1px solid var(--bd);border-radius:10px}
-html[data-theme="dark"] .banner{background:transparent;color:var(--mu)}
-
-.inv-p{grid-template-columns:1fr}
-.paper td{padding:5px 4px;font-size:13px}
-#mInv .act .btn{white-space:nowrap;padding-left:8px;padding-right:8px}
-html{color-scheme:light}
-html[data-theme="dark"]{color-scheme:dark}
-@media(max-width:420px){.hbtn{gap:5px}.ic{width:36px;height:36px}.wmk{width:150px;height:24px}}
-
-/* ===== tema kekinian: bento + lime ===== */
-:root{--bg:#eef0ea;--card:#fff;--tx:#10120d;--mu:#6d7265;--bd:#e2e5da;--pri:#10120d;--grad:#10120d;--ok:#3f7d12;--okbg:#eaf8d6;--bad:#d63a52;--badbg:#ffe5e9;--g1:#10120d;--g2:#10120d;--g3:#10120d;--r:24px;--ac:#c8f545;--ink:#10120d}
-html[data-theme="dark"]{--bg:#0b0c09;--card:#161813;--tx:#f2f4ec;--mu:#959a8b;--bd:#272a21;--pri:#c8f545;--grad:#c8f545;--ok:#a9e34b;--okbg:#1f2a10;--bad:#ff7b8e;--badbg:#321a1f;--g1:#f2f4ec;--g2:#f2f4ec;--g3:#c8f545}
-.ic{background:var(--card);border:0;border-radius:14px}
-#modeTag::before{width:7px;height:7px;background:#7fbf1f}
-.banner{border:0;background:var(--card);border-radius:14px}
-.greet b{font-size:26px;font-weight:800;letter-spacing:-.04em}
-.sum{gap:10px}
-.hero{background:var(--ac);color:var(--ink);border-radius:32px;padding:22px}
-.hero small,.legend{color:rgba(16,18,13,.65)}
-.hero small{font-weight:700}
-.hero .big{font-weight:800;letter-spacing:-.055em;font-size:clamp(30px,10vw,46px);margin:8px 0 18px}
-.peek{background:var(--ink);color:#fff;border:0;border-radius:99px;padding:6px 14px;font-weight:600}
-.ratio{height:10px}
-.ratio i{background:rgba(16,18,13,.15)}.ratio i.a{background:var(--ink)}.ratio i.b{background:#ff6b81}
-.hero .chip{background:rgba(16,18,13,.08);color:var(--ink);padding:6px 13px;font-weight:700}
-.hero .chip.alert{background:var(--ink);color:#fff}
-.sc{background:var(--card);border:0;border-radius:24px;padding:16px}
-.sc.out{background:#10120d;color:#fff}.sc.out small{color:#a9ae9f}
-html[data-theme="dark"] .sc.out{background:#f2f4ec;color:#10120d}
-html[data-theme="dark"] .sc.out small{color:#5d6256}
-.sc.on{box-shadow:0 0 0 3px var(--ac),0 0 0 5px var(--ink)}
-.sc small{font-weight:600}
-.sc b{font-weight:800;letter-spacing:-.035em;font-size:clamp(14px,4.4vw,21px);margin-top:8px}
-#q{background-color:var(--card);border:0;border-radius:99px}
-.filters #segTipe{background:var(--card);border:0;border-radius:99px;padding:5px;gap:4px}
-.filters #segTipe button{border:0;margin:0;border-radius:99px;font-weight:700}
-.filters #segTipe button.on{background:var(--ink);color:#fff}
-html[data-theme="dark"] .filters #segTipe button.on{background:var(--ac);color:var(--ink)}
-.fline .seg button{background:var(--card);border:0;padding:7px 14px;font-weight:600}
-.fline .seg button.on{background:var(--ac);color:var(--ink)}
-.ltitle b{font-size:19px;font-weight:800;letter-spacing:-.03em}
-#list .card{background:var(--card);border:0;border-radius:26px;padding:18px;margin-bottom:10px}
-.card:hover{transform:translateY(-3px)}
-.thumb.av{background:var(--ac);color:var(--ink);font-weight:800;border-radius:16px;width:46px;height:46px}
-.mid b{font-weight:800;letter-spacing:-.02em}
-.rt .amt,.items .val b,.plan b{font-weight:800;letter-spacing:-.03em}
-.badge,.badge.lunas,.badge.telat{padding:3px 10px;font-weight:700;background:var(--bg)}
-.badge.lunas{background:var(--okbg)}.badge.telat{background:var(--badbg)}
-.bar{height:6px}
-.bar i{background:var(--pri)}
-.items{background:var(--bg);border:0;border-radius:18px;padding:6px 14px}
-.items em{font-weight:700}
-.fab{background:var(--ac);color:var(--ink);font-weight:800;padding:16px 30px;box-shadow:0 12px 28px -10px rgba(16,18,13,.45)}
-input,textarea,select{border-radius:14px}
-.btn{border-radius:99px;font-weight:700}
-.btn.pri{background:var(--ac);color:var(--ink);border:0}
-.plan{background:var(--ac);color:var(--ink);border-radius:22px}
-.empty{background:var(--card);border-radius:26px}
-.modal,.lcard{border-radius:30px 30px 0 0}.lcard{border-radius:30px}
-@media(min-width:960px){
-.app>header{border-bottom:0}
-#list{gap:14px}
-#list .card{margin:0;padding:20px}
-#mDet .modal,#mCust .modal{border-radius:0}
-}
-
-/* tombol tutup di atas, jauh dari Hapus */
-.dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-22px;z-index:2;background:var(--card);margin:-22px 0 8px;padding:16px 0 10px}
-.dhead h2{margin:0;min-width:0;overflow-wrap:anywhere}
-.tutup{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:8px 14px;font:700 13px inherit;font-family:inherit;cursor:pointer}
-@media(min-width:960px){#mDet .dhead,#mCust .dhead{top:-24px;margin-top:-24px}#custBody>.dhead{grid-column:1/-1}}
-/* HP: tinggi mengikuti layar yang benar-benar terlihat, agar tombol Tutup tidak terpotong */
-@media(max-width:959px){
-.modal{max-height:92vh;max-height:92dvh;padding-bottom:calc(22px + env(safe-area-inset-bottom));overscroll-behavior:contain}
-}
-</style>
-</head>
-<body class="locked">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wm" viewBox="0 0 351 56"><defs><linearGradient id="wg" gradientUnits="userSpaceOnUse" x1="189.6" y1="0" x2="344.5" y2="0"><stop offset="0" style="stop-color:var(--g1)"/><stop offset=".6" style="stop-color:var(--g2)"/><stop offset="1" style="stop-color:var(--g3)"/></linearGradient></defs><path d="M24.48 42.528Q20.96 42.528 17.945999999999998 41.251999999999995Q14.931999999999999 39.976 12.687999999999999 37.688Q10.443999999999999 35.4 9.19 32.32Q7.936 29.240000000000002 7.936 25.588Q7.936 21.936 9.168 18.834000000000003Q10.399999999999999 15.732000000000003 12.643999999999998 13.466000000000003Q14.888 11.200000000000003 17.901999999999997 9.946000000000002Q20.915999999999997 8.692 24.48 8.692Q28.044 8.692 30.881999999999998 9.88Q33.72 11.068000000000001 35.7 13.048000000000002Q37.68 15.028000000000002 38.516 17.448L32.488 20.352Q31.651999999999997 17.976000000000003 29.561999999999998 16.414Q27.471999999999998 14.852 24.48 14.852Q21.576 14.852 19.376 16.216Q17.176000000000002 17.580000000000002 15.966000000000001 19.978Q14.756 22.376 14.756 25.588Q14.756 28.8 15.966000000000001 31.22Q17.176000000000002 33.64 19.376 35.004000000000005Q21.576 36.368 24.48 36.368Q27.471999999999998 36.368 29.561999999999998 34.806Q31.651999999999997 33.244 32.488 30.868000000000002L38.516 33.772Q37.68 36.192 35.7 38.172Q33.72 40.152 30.881999999999998 41.34Q28.044 42.528 24.48 42.528Z M49.384 42.528Q46.788 42.528 44.896 41.692Q43.004 40.856 41.992 39.294Q40.98 37.732 40.98 35.576Q40.98 33.552 41.903999999999996 31.990000000000002Q42.827999999999996 30.428 44.742 29.372Q46.656 28.316000000000003 49.516 27.876L56.864 26.688000000000002V31.528L50.704 32.628Q49.296 32.892 48.548 33.53Q47.8 34.168 47.8 35.356Q47.8 36.456 48.635999999999996 37.072Q49.471999999999994 37.688 50.704 37.688Q52.331999999999994 37.688 53.56399999999999 36.984Q54.796 36.28 55.477999999999994 35.07Q56.16 33.86 56.16 32.408V26.16Q56.16 24.796 55.081999999999994 23.872Q54.004 22.948 52.156 22.948Q50.396 22.948 49.054 23.916Q47.711999999999996 24.884 47.096 26.468000000000004L41.815999999999995 23.96Q42.519999999999996 21.936 44.06 20.484Q45.6 19.032 47.756 18.240000000000002Q49.912 17.448 52.464 17.448Q55.5 17.448 57.832 18.548000000000002Q60.164 19.648 61.462 21.606Q62.76 23.564 62.76 26.16V42.0H56.599999999999994V38.128L58.096 37.864Q57.04 39.448 55.763999999999996 40.482Q54.488 41.516 52.903999999999996 42.022Q51.32 42.528 49.384 42.528Z M78.732 42.264Q74.37599999999999 42.264 71.978 39.91Q69.58 37.556 69.58 33.332V23.696H65.532V17.976000000000003H65.752Q67.6 17.976000000000003 68.59 17.052Q69.58 16.128 69.58 14.280000000000001V12.520000000000003H76.17999999999999V17.976000000000003H81.812V23.696H76.17999999999999V32.892Q76.17999999999999 34.124 76.61999999999999 34.938Q77.05999999999999 35.752 77.98399999999998 36.147999999999996Q78.90799999999999 36.544 80.27199999999999 36.544Q80.58 36.544 80.976 36.5Q81.37199999999999 36.456 81.812 36.412V42.0Q81.15199999999999 42.088 80.31599999999999 42.176Q79.47999999999999 42.264 78.732 42.264Z M92.67999999999998 42.528Q90.08399999999999 42.528 88.19199999999998 41.692Q86.29999999999998 40.856 85.28799999999998 39.294Q84.27599999999998 37.732 84.27599999999998 35.576Q84.27599999999998 33.552 85.19999999999999 31.990000000000002Q86.12399999999998 30.428 88.03799999999998 29.372Q89.95199999999998 28.316000000000003 92.81199999999998 27.876L100.15999999999998 26.688000000000002V31.528L93.99999999999999 32.628Q92.59199999999998 32.892 91.844 33.53Q91.09599999999999 34.168 91.09599999999999 35.356Q91.09599999999999 36.456 91.93199999999999 37.072Q92.76799999999999 37.688 93.99999999999999 37.688Q95.62799999999999 37.688 96.85999999999999 36.984Q98.09199999999998 36.28 98.77399999999999 35.07Q99.45599999999999 33.86 99.45599999999999 32.408V26.16Q99.45599999999999 24.796 98.37799999999999 23.872Q97.29999999999998 22.948 95.45199999999998 22.948Q93.69199999999998 22.948 92.34999999999998 23.916Q91.00799999999998 24.884 90.39199999999998 26.468000000000004L85.11199999999998 23.96Q85.81599999999999 21.936 87.356 20.484Q88.89599999999999 19.032 91.05199999999999 18.240000000000002Q93.20799999999998 17.448 95.75999999999999 17.448Q98.79599999999998 17.448 101.12799999999999 18.548000000000002Q103.45999999999998 19.648 104.75799999999998 21.606Q106.05599999999998 23.564 106.05599999999998 26.16V42.0H99.89599999999999V38.128L101.39199999999998 37.864Q100.33599999999998 39.448 99.05999999999997 40.482Q97.78399999999998 41.516 96.19999999999999 42.022Q94.61599999999999 42.528 92.67999999999998 42.528Z M122.02799999999998 42.264Q117.67199999999997 42.264 115.27399999999997 39.91Q112.87599999999998 37.556 112.87599999999998 33.332V23.696H108.82799999999997V17.976000000000003H109.04799999999997Q110.89599999999997 17.976000000000003 111.88599999999997 17.052Q112.87599999999998 16.128 112.87599999999998 14.280000000000001V12.520000000000003H119.47599999999997V17.976000000000003H125.10799999999998V23.696H119.47599999999997V32.892Q119.47599999999997 34.124 119.91599999999997 34.938Q120.35599999999997 35.752 121.27999999999997 36.147999999999996Q122.20399999999998 36.544 123.56799999999997 36.544Q123.87599999999998 36.544 124.27199999999998 36.5Q124.66799999999998 36.456 125.10799999999998 36.412V42.0Q124.44799999999998 42.088 123.61199999999997 42.176Q122.77599999999997 42.264 122.02799999999998 42.264Z M135.97599999999997 42.528Q133.37999999999997 42.528 131.48799999999997 41.692Q129.59599999999998 40.856 128.58399999999997 39.294Q127.57199999999997 37.732 127.57199999999997 35.576Q127.57199999999997 33.552 128.49599999999998 31.990000000000002Q129.42 30.428 131.33399999999997 29.372Q133.24799999999996 28.316000000000003 136.10799999999998 27.876L143.45599999999996 26.688000000000002V31.528L137.29599999999996 32.628Q135.88799999999998 32.892 135.14 33.53Q134.39199999999997 34.168 134.39199999999997 35.356Q134.39199999999997 36.456 135.22799999999995 37.072Q136.06399999999996 37.688 137.29599999999996 37.688Q138.92399999999998 37.688 140.15599999999998 36.984Q141.38799999999998 36.28 142.07 35.07Q142.75199999999998 33.86 142.75199999999998 32.408V26.16Q142.75199999999998 24.796 141.67399999999998 23.872Q140.59599999999998 22.948 138.748 22.948Q136.98799999999997 22.948 135.64599999999996 23.916Q134.30399999999997 24.884 133.688 26.468000000000004L128.408 23.96Q129.11199999999997 21.936 130.652 20.484Q132.19199999999998 19.032 134.34799999999996 18.240000000000002Q136.50399999999996 17.448 139.05599999999998 17.448Q142.09199999999998 17.448 144.42399999999998 18.548000000000002Q146.75599999999997 19.648 148.05399999999997 21.606Q149.35199999999998 23.564 149.35199999999998 26.16V42.0H143.19199999999998V38.128L144.688 37.864Q143.63199999999998 39.448 142.356 40.482Q141.07999999999998 41.516 139.49599999999998 42.022Q137.91199999999998 42.528 135.97599999999997 42.528Z M153.75199999999995 42.0V17.976000000000003H159.91199999999998V22.728L159.55999999999997 21.672Q160.39599999999996 19.516000000000002 162.26599999999996 18.482Q164.13599999999997 17.448 166.64399999999998 17.448Q169.37199999999996 17.448 171.41799999999995 18.592Q173.46399999999997 19.736 174.60799999999995 21.782Q175.75199999999995 23.828 175.75199999999995 26.569302325581397V42.0H169.15199999999996V27.964Q169.15199999999996 26.556 168.60199999999998 25.544Q168.05199999999996 24.532 167.05790344827582 23.96Q166.06380689655168 23.388 164.7699034482758 23.388Q163.47599999999997 23.388 162.46399999999997 23.96Q161.45199999999997 24.532 160.902 25.544Q160.35199999999998 26.556 160.35199999999998 27.964V42.0Z" fill="currentColor"/><path d="M192.47199999999995 42.0V9.219999999999999H199.29199999999994V23.388H212.05199999999996V9.219999999999999H218.87199999999996V42.0H212.05199999999996V29.328000000000003H199.29199999999994V42.0Z M232.37999999999997 42.528Q229.47599999999994 42.528 227.42999999999995 41.274Q225.38399999999996 40.02 224.32799999999997 37.775999999999996Q223.27199999999996 35.532 223.27199999999996 32.54V17.976000000000003H229.87199999999996V32.012Q229.87199999999996 33.376000000000005 230.42199999999997 34.410000000000004Q230.97199999999995 35.444 231.98399999999995 36.016000000000005Q232.99599999999995 36.588 234.27199999999996 36.588Q235.59199999999996 36.588 236.58199999999994 36.016000000000005Q237.57199999999995 35.444 238.12199999999996 34.410000000000004Q238.67199999999997 33.376000000000005 238.67199999999997 32.012V17.976000000000003H245.27199999999996V42.0H239.11199999999997V37.248L239.46399999999994 38.304Q238.62799999999996 40.46 236.75799999999995 41.494Q234.88799999999995 42.528 232.37999999999997 42.528Z M261.24399999999997 42.264Q256.888 42.264 254.48999999999995 39.91Q252.09199999999996 37.556 252.09199999999996 33.332V23.696H248.04399999999995V17.976000000000003H248.26399999999995Q250.11199999999997 17.976000000000003 251.10199999999998 17.052Q252.09199999999996 16.128 252.09199999999996 14.280000000000001V12.520000000000003H258.69199999999995V17.976000000000003H264.32399999999996V23.696H258.69199999999995V32.892Q258.69199999999995 34.124 259.13199999999995 34.938Q259.57199999999995 35.752 260.496 36.147999999999996Q261.41999999999996 36.544 262.78399999999993 36.544Q263.0919999999999 36.544 263.48799999999994 36.5Q263.88399999999996 36.456 264.32399999999996 36.412V42.0Q263.66399999999993 42.088 262.828 42.176Q261.99199999999996 42.264 261.24399999999997 42.264Z M275.19199999999995 42.528Q272.59599999999995 42.528 270.70399999999995 41.692Q268.81199999999995 40.856 267.79999999999995 39.294Q266.78799999999995 37.732 266.78799999999995 35.576Q266.78799999999995 33.552 267.712 31.990000000000002Q268.63599999999997 30.428 270.54999999999995 29.372Q272.46399999999994 28.316000000000003 275.32399999999996 27.876L282.67199999999997 26.688000000000002V31.528L276.51199999999994 32.628Q275.1039999999999 32.892 274.35599999999994 33.53Q273.60799999999995 34.168 273.60799999999995 35.356Q273.60799999999995 36.456 274.44399999999996 37.072Q275.28 37.688 276.51199999999994 37.688Q278.13999999999993 37.688 279.37199999999996 36.984Q280.6039999999999 36.28 281.28599999999994 35.07Q281.96799999999996 33.86 281.96799999999996 32.408V26.16Q281.96799999999996 24.796 280.89 23.872Q279.81199999999995 22.948 277.96399999999994 22.948Q276.20399999999995 22.948 274.86199999999997 23.916Q273.52 24.884 272.90399999999994 26.468000000000004L267.62399999999997 23.96Q268.328 21.936 269.86799999999994 20.484Q271.40799999999996 19.032 273.56399999999996 18.240000000000002Q275.71999999999997 17.448 278.27199999999993 17.448Q281.30799999999994 17.448 283.64 18.548000000000002Q285.972 19.648 287.27 21.606Q288.568 23.564 288.568 26.16V42.0H282.40799999999996V38.128L283.90399999999994 37.864Q282.84799999999996 39.448 281.57199999999995 40.482Q280.29599999999994 41.516 278.71199999999993 42.022Q277.12799999999993 42.528 275.19199999999995 42.528Z M292.96799999999996 42.0V17.976000000000003H299.12799999999993V22.728L298.77599999999995 21.672Q299.61199999999997 19.516000000000002 301.48199999999997 18.482Q303.3519999999999 17.448 305.85999999999996 17.448Q308.58799999999997 17.448 310.63399999999996 18.592Q312.67999999999995 19.736 313.82399999999996 21.782Q314.96799999999996 23.828 314.96799999999996 26.569302325581397V42.0H308.36799999999994V27.964Q308.36799999999994 26.556 307.8179999999999 25.544Q307.2679999999999 24.532 306.2739034482758 23.96Q305.2798068965517 23.388 303.9859034482758 23.388Q302.69199999999995 23.388 301.67999999999995 23.96Q300.66799999999995 24.532 300.11799999999994 25.544Q299.5679999999999 26.556 299.5679999999999 27.964V42.0Z M330.67599999999993 51.68Q327.90399999999994 51.68 325.5279999999999 50.756Q323.15199999999993 49.832 321.45799999999997 48.182Q319.76399999999995 46.532 319.01599999999996 44.288L325.13199999999995 42.132Q325.61599999999993 43.804 327.11199999999997 44.772000000000006Q328.60799999999995 45.74 330.67599999999993 45.74Q332.3039999999999 45.74 333.49199999999996 45.146Q334.67999999999995 44.552 335.318 43.408Q335.95599999999996 42.264 335.95599999999996 40.724V35.224000000000004L337.2319999999999 36.808Q335.99999999999994 38.832 334.06399999999996 39.822Q332.12799999999993 40.812 329.5319999999999 40.812Q326.18799999999993 40.812 323.54799999999994 39.294Q320.90799999999996 37.775999999999996 319.4119999999999 35.114Q317.91599999999994 32.452 317.91599999999994 29.064Q317.91599999999994 25.676000000000002 319.4119999999999 23.058Q320.90799999999996 20.44 323.50399999999996 18.944000000000003Q326.09999999999997 17.448 329.3999999999999 17.448Q331.9959999999999 17.448 333.9319999999999 18.482Q335.86799999999994 19.516000000000002 337.2319999999999 21.628L336.39599999999996 23.212V17.976000000000003H342.5559999999999V40.724Q342.5559999999999 43.892 341.01599999999996 46.378Q339.47599999999994 48.864 336.81399999999996 50.272Q334.15199999999993 51.68 330.67599999999993 51.68ZM330.45599999999996 34.828Q332.12799999999993 34.828 333.3599999999999 34.124Q334.5919999999999 33.42 335.27399999999994 32.144000000000005Q335.95599999999996 30.868000000000002 335.95599999999996 29.152Q335.95599999999996 27.436 335.25199999999995 26.137999999999998Q334.54799999999994 24.84 333.3159999999999 24.114Q332.08399999999995 23.388 330.45599999999996 23.388Q328.78399999999993 23.388 327.48599999999993 24.114Q326.18799999999993 24.84 325.46199999999993 26.137999999999998Q324.73599999999993 27.436 324.73599999999993 29.152Q324.73599999999993 30.823999999999998 325.46199999999993 32.1Q326.18799999999993 33.376000000000005 327.48599999999993 34.102000000000004Q328.78399999999993 34.828 330.45599999999996 34.828Z" fill="url(#wg)"/></symbol></svg>
-<div class="app">
-  <header>
-    <div class="brand"><div><h1 aria-label="Catatan Hutang"><svg class="wmk" aria-hidden="true"><use href="#wm"/></svg></h1><small id="modeTag"></small></div></div>
-    <div class="hbtn">
-      <button class="ic" id="btnTheme" type="button"></button>
-      <button class="ic" id="btnSync" title="Sinkron ulang" aria-label="Sinkron ulang"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg></button>
-      <button class="ic" id="btnSet" title="Pengaturan" aria-label="Pengaturan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
-      <button class="ic" id="btnOut" title="Keluar" aria-label="Keluar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#5b5bf0" />
+    <title>Catatan Hutang</title>
+    <script>
+      (function () {
+        var t;
+        try {
+          t = localStorage.getItem('ch_theme');
+        } catch (e) {}
+        if (t !== 'dark' && t !== 'light')
+          t =
+            window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%20width=%22256%22%20height=%22256%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%234f46e5%22/%3E%3Cstop%20offset=%22.55%22%20stop-color=%22%237c3aed%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23c026d3%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2218%22%20fill=%22url%28%23g%29%22/%3E%3Cpath%20d=%22M20%2012h18l10%2010v26a4%204%200%200%201-4%204H20a4%204%200%200%201-4-4V16a4%204%200%200%201%204-4z%22%20fill=%22%23fff%22/%3E%3Cpath%20d=%22M38%2012v6a4%204%200%200%200%204%204h6z%22%20fill=%22%23c4b5fd%22/%3E%3Crect%20x=%2222%22%20y=%2228%22%20width=%2216%22%20height=%223%22%20rx=%221.5%22%20fill=%22%23c4b5fd%22/%3E%3Crect%20x=%2222%22%20y=%2235%22%20width=%2211%22%20height=%223%22%20rx=%221.5%22%20fill=%22%23ddd6fe%22/%3E%3Crect%20x=%2222%22%20y=%2242%22%20width=%228%22%20height=%223%22%20rx=%221.5%22%20fill=%22%23ddd6fe%22/%3E%3Ccircle%20cx=%2246%22%20cy=%2246%22%20r=%2211%22%20fill=%22%23fbbf24%22%20stroke=%22%237c3aed%22%20stroke-width=%223%22/%3E%3Cg%20fill=%22none%22%20stroke=%22%2378350f%22%20stroke-width=%222.2%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M42.5%2050v-8m0%200-2.5%202.5m2.5-2.5%202.5%202.5%22/%3E%3Cpath%20d=%22M49.5%2042v8m0%200-2.5-2.5m2.5%202.5%202.5-2.5%22/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="locked">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="wm" viewBox="0 0 351 56">
+        <defs>
+          <linearGradient
+            id="wg"
+            gradientUnits="userSpaceOnUse"
+            x1="189.6"
+            y1="0"
+            x2="344.5"
+            y2="0"
+          >
+            <stop offset="0" style="stop-color: var(--g1)" />
+            <stop offset=".6" style="stop-color: var(--g2)" />
+            <stop offset="1" style="stop-color: var(--g3)" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M24.48 42.528Q20.96 42.528 17.945999999999998 41.251999999999995Q14.931999999999999 39.976 12.687999999999999 37.688Q10.443999999999999 35.4 9.19 32.32Q7.936 29.240000000000002 7.936 25.588Q7.936 21.936 9.168 18.834000000000003Q10.399999999999999 15.732000000000003 12.643999999999998 13.466000000000003Q14.888 11.200000000000003 17.901999999999997 9.946000000000002Q20.915999999999997 8.692 24.48 8.692Q28.044 8.692 30.881999999999998 9.88Q33.72 11.068000000000001 35.7 13.048000000000002Q37.68 15.028000000000002 38.516 17.448L32.488 20.352Q31.651999999999997 17.976000000000003 29.561999999999998 16.414Q27.471999999999998 14.852 24.48 14.852Q21.576 14.852 19.376 16.216Q17.176000000000002 17.580000000000002 15.966000000000001 19.978Q14.756 22.376 14.756 25.588Q14.756 28.8 15.966000000000001 31.22Q17.176000000000002 33.64 19.376 35.004000000000005Q21.576 36.368 24.48 36.368Q27.471999999999998 36.368 29.561999999999998 34.806Q31.651999999999997 33.244 32.488 30.868000000000002L38.516 33.772Q37.68 36.192 35.7 38.172Q33.72 40.152 30.881999999999998 41.34Q28.044 42.528 24.48 42.528Z M49.384 42.528Q46.788 42.528 44.896 41.692Q43.004 40.856 41.992 39.294Q40.98 37.732 40.98 35.576Q40.98 33.552 41.903999999999996 31.990000000000002Q42.827999999999996 30.428 44.742 29.372Q46.656 28.316000000000003 49.516 27.876L56.864 26.688000000000002V31.528L50.704 32.628Q49.296 32.892 48.548 33.53Q47.8 34.168 47.8 35.356Q47.8 36.456 48.635999999999996 37.072Q49.471999999999994 37.688 50.704 37.688Q52.331999999999994 37.688 53.56399999999999 36.984Q54.796 36.28 55.477999999999994 35.07Q56.16 33.86 56.16 32.408V26.16Q56.16 24.796 55.081999999999994 23.872Q54.004 22.948 52.156 22.948Q50.396 22.948 49.054 23.916Q47.711999999999996 24.884 47.096 26.468000000000004L41.815999999999995 23.96Q42.519999999999996 21.936 44.06 20.484Q45.6 19.032 47.756 18.240000000000002Q49.912 17.448 52.464 17.448Q55.5 17.448 57.832 18.548000000000002Q60.164 19.648 61.462 21.606Q62.76 23.564 62.76 26.16V42.0H56.599999999999994V38.128L58.096 37.864Q57.04 39.448 55.763999999999996 40.482Q54.488 41.516 52.903999999999996 42.022Q51.32 42.528 49.384 42.528Z M78.732 42.264Q74.37599999999999 42.264 71.978 39.91Q69.58 37.556 69.58 33.332V23.696H65.532V17.976000000000003H65.752Q67.6 17.976000000000003 68.59 17.052Q69.58 16.128 69.58 14.280000000000001V12.520000000000003H76.17999999999999V17.976000000000003H81.812V23.696H76.17999999999999V32.892Q76.17999999999999 34.124 76.61999999999999 34.938Q77.05999999999999 35.752 77.98399999999998 36.147999999999996Q78.90799999999999 36.544 80.27199999999999 36.544Q80.58 36.544 80.976 36.5Q81.37199999999999 36.456 81.812 36.412V42.0Q81.15199999999999 42.088 80.31599999999999 42.176Q79.47999999999999 42.264 78.732 42.264Z M92.67999999999998 42.528Q90.08399999999999 42.528 88.19199999999998 41.692Q86.29999999999998 40.856 85.28799999999998 39.294Q84.27599999999998 37.732 84.27599999999998 35.576Q84.27599999999998 33.552 85.19999999999999 31.990000000000002Q86.12399999999998 30.428 88.03799999999998 29.372Q89.95199999999998 28.316000000000003 92.81199999999998 27.876L100.15999999999998 26.688000000000002V31.528L93.99999999999999 32.628Q92.59199999999998 32.892 91.844 33.53Q91.09599999999999 34.168 91.09599999999999 35.356Q91.09599999999999 36.456 91.93199999999999 37.072Q92.76799999999999 37.688 93.99999999999999 37.688Q95.62799999999999 37.688 96.85999999999999 36.984Q98.09199999999998 36.28 98.77399999999999 35.07Q99.45599999999999 33.86 99.45599999999999 32.408V26.16Q99.45599999999999 24.796 98.37799999999999 23.872Q97.29999999999998 22.948 95.45199999999998 22.948Q93.69199999999998 22.948 92.34999999999998 23.916Q91.00799999999998 24.884 90.39199999999998 26.468000000000004L85.11199999999998 23.96Q85.81599999999999 21.936 87.356 20.484Q88.89599999999999 19.032 91.05199999999999 18.240000000000002Q93.20799999999998 17.448 95.75999999999999 17.448Q98.79599999999998 17.448 101.12799999999999 18.548000000000002Q103.45999999999998 19.648 104.75799999999998 21.606Q106.05599999999998 23.564 106.05599999999998 26.16V42.0H99.89599999999999V38.128L101.39199999999998 37.864Q100.33599999999998 39.448 99.05999999999997 40.482Q97.78399999999998 41.516 96.19999999999999 42.022Q94.61599999999999 42.528 92.67999999999998 42.528Z M122.02799999999998 42.264Q117.67199999999997 42.264 115.27399999999997 39.91Q112.87599999999998 37.556 112.87599999999998 33.332V23.696H108.82799999999997V17.976000000000003H109.04799999999997Q110.89599999999997 17.976000000000003 111.88599999999997 17.052Q112.87599999999998 16.128 112.87599999999998 14.280000000000001V12.520000000000003H119.47599999999997V17.976000000000003H125.10799999999998V23.696H119.47599999999997V32.892Q119.47599999999997 34.124 119.91599999999997 34.938Q120.35599999999997 35.752 121.27999999999997 36.147999999999996Q122.20399999999998 36.544 123.56799999999997 36.544Q123.87599999999998 36.544 124.27199999999998 36.5Q124.66799999999998 36.456 125.10799999999998 36.412V42.0Q124.44799999999998 42.088 123.61199999999997 42.176Q122.77599999999997 42.264 122.02799999999998 42.264Z M135.97599999999997 42.528Q133.37999999999997 42.528 131.48799999999997 41.692Q129.59599999999998 40.856 128.58399999999997 39.294Q127.57199999999997 37.732 127.57199999999997 35.576Q127.57199999999997 33.552 128.49599999999998 31.990000000000002Q129.42 30.428 131.33399999999997 29.372Q133.24799999999996 28.316000000000003 136.10799999999998 27.876L143.45599999999996 26.688000000000002V31.528L137.29599999999996 32.628Q135.88799999999998 32.892 135.14 33.53Q134.39199999999997 34.168 134.39199999999997 35.356Q134.39199999999997 36.456 135.22799999999995 37.072Q136.06399999999996 37.688 137.29599999999996 37.688Q138.92399999999998 37.688 140.15599999999998 36.984Q141.38799999999998 36.28 142.07 35.07Q142.75199999999998 33.86 142.75199999999998 32.408V26.16Q142.75199999999998 24.796 141.67399999999998 23.872Q140.59599999999998 22.948 138.748 22.948Q136.98799999999997 22.948 135.64599999999996 23.916Q134.30399999999997 24.884 133.688 26.468000000000004L128.408 23.96Q129.11199999999997 21.936 130.652 20.484Q132.19199999999998 19.032 134.34799999999996 18.240000000000002Q136.50399999999996 17.448 139.05599999999998 17.448Q142.09199999999998 17.448 144.42399999999998 18.548000000000002Q146.75599999999997 19.648 148.05399999999997 21.606Q149.35199999999998 23.564 149.35199999999998 26.16V42.0H143.19199999999998V38.128L144.688 37.864Q143.63199999999998 39.448 142.356 40.482Q141.07999999999998 41.516 139.49599999999998 42.022Q137.91199999999998 42.528 135.97599999999997 42.528Z M153.75199999999995 42.0V17.976000000000003H159.91199999999998V22.728L159.55999999999997 21.672Q160.39599999999996 19.516000000000002 162.26599999999996 18.482Q164.13599999999997 17.448 166.64399999999998 17.448Q169.37199999999996 17.448 171.41799999999995 18.592Q173.46399999999997 19.736 174.60799999999995 21.782Q175.75199999999995 23.828 175.75199999999995 26.569302325581397V42.0H169.15199999999996V27.964Q169.15199999999996 26.556 168.60199999999998 25.544Q168.05199999999996 24.532 167.05790344827582 23.96Q166.06380689655168 23.388 164.7699034482758 23.388Q163.47599999999997 23.388 162.46399999999997 23.96Q161.45199999999997 24.532 160.902 25.544Q160.35199999999998 26.556 160.35199999999998 27.964V42.0Z"
+          fill="currentColor"
+        />
+        <path
+          d="M192.47199999999995 42.0V9.219999999999999H199.29199999999994V23.388H212.05199999999996V9.219999999999999H218.87199999999996V42.0H212.05199999999996V29.328000000000003H199.29199999999994V42.0Z M232.37999999999997 42.528Q229.47599999999994 42.528 227.42999999999995 41.274Q225.38399999999996 40.02 224.32799999999997 37.775999999999996Q223.27199999999996 35.532 223.27199999999996 32.54V17.976000000000003H229.87199999999996V32.012Q229.87199999999996 33.376000000000005 230.42199999999997 34.410000000000004Q230.97199999999995 35.444 231.98399999999995 36.016000000000005Q232.99599999999995 36.588 234.27199999999996 36.588Q235.59199999999996 36.588 236.58199999999994 36.016000000000005Q237.57199999999995 35.444 238.12199999999996 34.410000000000004Q238.67199999999997 33.376000000000005 238.67199999999997 32.012V17.976000000000003H245.27199999999996V42.0H239.11199999999997V37.248L239.46399999999994 38.304Q238.62799999999996 40.46 236.75799999999995 41.494Q234.88799999999995 42.528 232.37999999999997 42.528Z M261.24399999999997 42.264Q256.888 42.264 254.48999999999995 39.91Q252.09199999999996 37.556 252.09199999999996 33.332V23.696H248.04399999999995V17.976000000000003H248.26399999999995Q250.11199999999997 17.976000000000003 251.10199999999998 17.052Q252.09199999999996 16.128 252.09199999999996 14.280000000000001V12.520000000000003H258.69199999999995V17.976000000000003H264.32399999999996V23.696H258.69199999999995V32.892Q258.69199999999995 34.124 259.13199999999995 34.938Q259.57199999999995 35.752 260.496 36.147999999999996Q261.41999999999996 36.544 262.78399999999993 36.544Q263.0919999999999 36.544 263.48799999999994 36.5Q263.88399999999996 36.456 264.32399999999996 36.412V42.0Q263.66399999999993 42.088 262.828 42.176Q261.99199999999996 42.264 261.24399999999997 42.264Z M275.19199999999995 42.528Q272.59599999999995 42.528 270.70399999999995 41.692Q268.81199999999995 40.856 267.79999999999995 39.294Q266.78799999999995 37.732 266.78799999999995 35.576Q266.78799999999995 33.552 267.712 31.990000000000002Q268.63599999999997 30.428 270.54999999999995 29.372Q272.46399999999994 28.316000000000003 275.32399999999996 27.876L282.67199999999997 26.688000000000002V31.528L276.51199999999994 32.628Q275.1039999999999 32.892 274.35599999999994 33.53Q273.60799999999995 34.168 273.60799999999995 35.356Q273.60799999999995 36.456 274.44399999999996 37.072Q275.28 37.688 276.51199999999994 37.688Q278.13999999999993 37.688 279.37199999999996 36.984Q280.6039999999999 36.28 281.28599999999994 35.07Q281.96799999999996 33.86 281.96799999999996 32.408V26.16Q281.96799999999996 24.796 280.89 23.872Q279.81199999999995 22.948 277.96399999999994 22.948Q276.20399999999995 22.948 274.86199999999997 23.916Q273.52 24.884 272.90399999999994 26.468000000000004L267.62399999999997 23.96Q268.328 21.936 269.86799999999994 20.484Q271.40799999999996 19.032 273.56399999999996 18.240000000000002Q275.71999999999997 17.448 278.27199999999993 17.448Q281.30799999999994 17.448 283.64 18.548000000000002Q285.972 19.648 287.27 21.606Q288.568 23.564 288.568 26.16V42.0H282.40799999999996V38.128L283.90399999999994 37.864Q282.84799999999996 39.448 281.57199999999995 40.482Q280.29599999999994 41.516 278.71199999999993 42.022Q277.12799999999993 42.528 275.19199999999995 42.528Z M292.96799999999996 42.0V17.976000000000003H299.12799999999993V22.728L298.77599999999995 21.672Q299.61199999999997 19.516000000000002 301.48199999999997 18.482Q303.3519999999999 17.448 305.85999999999996 17.448Q308.58799999999997 17.448 310.63399999999996 18.592Q312.67999999999995 19.736 313.82399999999996 21.782Q314.96799999999996 23.828 314.96799999999996 26.569302325581397V42.0H308.36799999999994V27.964Q308.36799999999994 26.556 307.8179999999999 25.544Q307.2679999999999 24.532 306.2739034482758 23.96Q305.2798068965517 23.388 303.9859034482758 23.388Q302.69199999999995 23.388 301.67999999999995 23.96Q300.66799999999995 24.532 300.11799999999994 25.544Q299.5679999999999 26.556 299.5679999999999 27.964V42.0Z M330.67599999999993 51.68Q327.90399999999994 51.68 325.5279999999999 50.756Q323.15199999999993 49.832 321.45799999999997 48.182Q319.76399999999995 46.532 319.01599999999996 44.288L325.13199999999995 42.132Q325.61599999999993 43.804 327.11199999999997 44.772000000000006Q328.60799999999995 45.74 330.67599999999993 45.74Q332.3039999999999 45.74 333.49199999999996 45.146Q334.67999999999995 44.552 335.318 43.408Q335.95599999999996 42.264 335.95599999999996 40.724V35.224000000000004L337.2319999999999 36.808Q335.99999999999994 38.832 334.06399999999996 39.822Q332.12799999999993 40.812 329.5319999999999 40.812Q326.18799999999993 40.812 323.54799999999994 39.294Q320.90799999999996 37.775999999999996 319.4119999999999 35.114Q317.91599999999994 32.452 317.91599999999994 29.064Q317.91599999999994 25.676000000000002 319.4119999999999 23.058Q320.90799999999996 20.44 323.50399999999996 18.944000000000003Q326.09999999999997 17.448 329.3999999999999 17.448Q331.9959999999999 17.448 333.9319999999999 18.482Q335.86799999999994 19.516000000000002 337.2319999999999 21.628L336.39599999999996 23.212V17.976000000000003H342.5559999999999V40.724Q342.5559999999999 43.892 341.01599999999996 46.378Q339.47599999999994 48.864 336.81399999999996 50.272Q334.15199999999993 51.68 330.67599999999993 51.68ZM330.45599999999996 34.828Q332.12799999999993 34.828 333.3599999999999 34.124Q334.5919999999999 33.42 335.27399999999994 32.144000000000005Q335.95599999999996 30.868000000000002 335.95599999999996 29.152Q335.95599999999996 27.436 335.25199999999995 26.137999999999998Q334.54799999999994 24.84 333.3159999999999 24.114Q332.08399999999995 23.388 330.45599999999996 23.388Q328.78399999999993 23.388 327.48599999999993 24.114Q326.18799999999993 24.84 325.46199999999993 26.137999999999998Q324.73599999999993 27.436 324.73599999999993 29.152Q324.73599999999993 30.823999999999998 325.46199999999993 32.1Q326.18799999999993 33.376000000000005 327.48599999999993 34.102000000000004Q328.78399999999993 34.828 330.45599999999996 34.828Z"
+          fill="url(#wg)"
+        />
+      </symbol>
+    </svg>
+    <div class="app">
+      <header>
+        <div class="brand">
+          <div>
+            <h1 aria-label="Catatan Hutang">
+              <svg class="wmk" aria-hidden="true"><use href="#wm" /></svg>
+            </h1>
+            <small id="modeTag"></small>
+          </div>
+        </div>
+        <div class="hbtn">
+          <button class="ic" id="btnTheme" type="button"></button>
+          <button class="ic" id="btnSync" title="Sinkron ulang" aria-label="Sinkron ulang">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="vertical-align: -3px"
+              aria-hidden="true"
+            >
+              <path d="M21 12a9 9 0 1 1-2.6-6.4L21 8" />
+              <path d="M21 3v5h-5" />
+            </svg>
+          </button>
+          <button class="ic" id="btnSet" title="Pengaturan" aria-label="Pengaturan">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="vertical-align: -3px"
+              aria-hidden="true"
+            >
+              <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+              <circle cx="16" cy="7" r="2" />
+              <circle cx="10" cy="17" r="2" />
+            </svg>
+          </button>
+          <button class="ic" id="btnOut" title="Keluar" aria-label="Keluar">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="vertical-align: -3px"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <path d="m16 17 5-5-5-5" />
+              <path d="M21 12H9" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <div class="banner" id="banner" hidden>
+        Mode demo: data hanya tersimpan di browser ini. Buka Pengaturan untuk menghubungkan ke
+        Google Spreadsheet.
+      </div>
+      <aside class="side">
+        <div class="greet">
+          <div><b id="greet"></b><small class="mu" id="hari"></small></div>
+        </div>
+        <section class="sum" id="sum"></section>
+      </aside>
+      <div class="mainc">
+        <section class="filters">
+          <input id="q" type="search" placeholder="Cari nama atau nomor invoice…" />
+          <div class="seg" id="segTipe">
+            <button data-v="semua" class="on">Semua</button><button data-v="piutang">Piutang</button
+            ><button data-v="hutang">Hutang</button>
+          </div>
+          <div class="fline">
+            <div class="seg" id="segStat">
+              <button data-v="aktif" class="on">Belum lunas</button
+              ><button data-v="lunas">Lunas</button><button data-v="semua">Semua</button>
+            </div>
+            <div class="seg" id="segPer">
+              <button data-v="semua" class="on">Semua waktu</button
+              ><button data-v="12">1 tahun</button><button data-v="custom">Custom</button>
+            </div>
+          </div>
+          <div class="row2" id="perRange" hidden>
+            <input type="month" id="perFrom" aria-label="Dari bulan" /><input
+              type="month"
+              id="perTo"
+              aria-label="Sampai bulan"
+            />
+          </div>
+          <small class="mu" id="perSum" hidden></small>
+        </section>
+        <div class="ltitle"><b>Daftar tagihan</b><small class="mu" id="count"></small></div>
+        <main id="list"></main>
+      </div>
     </div>
-  </header>
-  <div class="banner" id="banner" hidden>Mode demo: data hanya tersimpan di browser ini. Buka Pengaturan untuk menghubungkan ke Google Spreadsheet.</div>
-  <aside class="side">
-  <div class="greet"><div><b id="greet"></b><small class="mu" id="hari"></small></div></div>
-  <section class="sum" id="sum"></section>
-  </aside>
-  <div class="mainc">
-  <section class="filters">
-    <input id="q" type="search" placeholder="Cari nama atau nomor invoice…">
-    <div class="seg" id="segTipe">
-      <button data-v="semua" class="on">Semua</button><button data-v="piutang">Piutang</button><button data-v="hutang">Hutang</button>
+    <button class="fab" id="fab">＋ Catat</button>
+
+    <!-- Form -->
+    <div class="modal-bg" id="mForm" hidden>
+      <form class="modal" id="fForm">
+        <h2 id="fTitle">Catat Baru</h2>
+        <div class="seg" id="fTipe" style="margin-bottom: 12px">
+          <button type="button" data-v="piutang" class="on">Orang berhutang ke saya</button>
+          <button type="button" data-v="hutang">Saya berhutang</button>
+        </div>
+        <label>Nama <input id="fNama" required placeholder="Nama orang / toko" /></label>
+        <label
+          >Jumlah (Rp) <input id="fJumlah" inputmode="numeric" required placeholder="0"
+        /></label>
+        <div class="row2">
+          <label>Tanggal <input type="date" id="fTgl" required /></label>
+          <label>Jatuh tempo (cicilan 1) <input type="date" id="fJt" /></label>
+        </div>
+        <label style="margin-bottom: 4px">Tagihan bulanan</label>
+        <div class="seg" id="fTenorSeg" style="margin-bottom: 8px">
+          <button type="button" data-v="1" class="on">Sekali</button
+          ><button type="button" data-v="6">6 bln</button
+          ><button type="button" data-v="12">1 tahun</button
+          ><button type="button" data-v="24">2 tahun</button
+          ><button type="button" data-v="c">Custom</button>
+        </div>
+        <label id="fTenorBox" hidden
+          >Jumlah bulan (custom) <input id="fTenor" inputmode="numeric" placeholder="mis. 18"
+        /></label>
+        <div class="mu" id="fCicPrev" style="margin: -4px 0 10px; font-size: 13px"></div>
+        <label
+          >Keterangan <textarea id="fKet" rows="2" placeholder="Untuk apa hutang ini?"></textarea>
+        </label>
+        <label style="margin-bottom: 4px">Foto invoice / nota</label>
+        <div class="prev" id="fPrev"></div>
+        <div class="row2">
+          <button type="button" class="btn" id="fCam">Ambil / pilih foto</button>
+          <button type="button" class="btn danger" id="fDel" hidden>Hapus foto</button>
+        </div>
+        <input type="file" id="fFile" accept="image/*" hidden />
+        <div class="act">
+          <button type="button" class="btn" data-close>Batal</button>
+          <button type="submit" class="btn pri">Simpan</button>
+        </div>
+      </form>
     </div>
-    <div class="fline">
-    <div class="seg" id="segStat">
-      <button data-v="aktif" class="on">Belum lunas</button><button data-v="lunas">Lunas</button><button data-v="semua">Semua</button>
+
+    <!-- Pelanggan -->
+    <div class="modal-bg" id="mCust" hidden><div class="modal wide" id="custBody"></div></div>
+
+    <!-- Detail -->
+    <div class="modal-bg" id="mDet" hidden><div class="modal" id="dBody"></div></div>
+
+    <!-- Invoice -->
+    <div class="modal-bg" id="mInv" hidden>
+      <div class="modal wide">
+        <label class="noprint" style="max-width: 240px"
+          >Bulan tagihan
+          <input type="month" id="invBln" />
+        </label>
+        <div class="paper" id="invPaper"></div>
+        <div class="act noprint">
+          <button class="btn" data-close>Tutup</button>
+          <a class="btn" id="invWA" target="_blank" rel="noopener">WhatsApp</a>
+          <button class="btn pri" id="invPng">Simpan PNG</button>
+        </div>
+      </div>
     </div>
-    <div class="seg" id="segPer">
-      <button data-v="semua" class="on">Semua waktu</button><button data-v="12">1 tahun</button><button data-v="custom">Custom</button>
+
+    <!-- Pengaturan -->
+    <div class="modal-bg" id="mSet" hidden>
+      <form class="modal" id="fSet">
+        <h2>Pengaturan</h2>
+        <label
+          >Nama Anda (muncul di invoice)
+          <input id="sOwner" placeholder="Nama / usaha Anda" />
+        </label>
+        <small>Username dan password diatur di code.gs.</small>
+        <div class="act">
+          <button type="button" class="btn" data-close>Batal</button>
+          <button type="submit" class="btn pri">Simpan</button>
+        </div>
+      </form>
     </div>
+
+    <!-- Login admin -->
+    <div class="login" id="login" hidden>
+      <form class="lcard" id="fLogin">
+        <svg class="wmk big" role="img" aria-label="Catatan Hutang"><use href="#wm" /></svg>
+        <h2 id="lTitle">Masuk Admin</h2>
+        <p class="mu" id="lSub">Catatan Hutang</p>
+        <label id="lUBox"
+          >Username
+          <input id="aU" autocomplete="username" autocapitalize="none" spellcheck="false" />
+        </label>
+        <label
+          ><span id="lPLbl">Password</span>
+          <div class="pw">
+            <input id="aP" type="password" autocomplete="current-password" /><button
+              type="button"
+              class="eye"
+              id="aEye"
+              aria-label="Tampilkan password"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+        </label>
+        <label class="chk" id="lRem"><input type="checkbox" id="aRem" /> Ingat saya 30 hari</label>
+        <div class="lerr" id="lErr" hidden></div>
+        <div class="act">
+          <button type="submit" class="btn pri" id="aGo">Masuk</button>
+        </div>
+      </form>
     </div>
-    <div class="row2" id="perRange" hidden><input type="month" id="perFrom" aria-label="Dari bulan"><input type="month" id="perTo" aria-label="Sampai bulan"></div>
-    <small class="mu" id="perSum" hidden></small>
-  </section>
-  <div class="ltitle"><b>Daftar tagihan</b><small class="mu" id="count"></small></div>
-  <main id="list"></main>
-  </div>
-</div>
-<button class="fab" id="fab">＋ Catat</button>
 
-<!-- Form -->
-<div class="modal-bg" id="mForm" hidden>
-  <form class="modal" id="fForm">
-    <h2 id="fTitle">Catat Baru</h2>
-    <div class="seg" id="fTipe" style="margin-bottom:12px">
-      <button type="button" data-v="piutang" class="on">Orang berhutang ke saya</button>
-      <button type="button" data-v="hutang">Saya berhutang</button>
+    <div
+      id="mAsk"
+      hidden
+      style="
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 14, 20, 0.55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 40;
+      "
+    >
+      <div class="modal" style="border-radius: 20px; max-width: 380px">
+        <h2 id="askT">Hapus?</h2>
+        <p id="askM" class="mu" style="margin: 0"></p>
+        <div class="act">
+          <button type="button" class="btn" id="askNo">Batal</button
+          ><button type="button" class="btn danger" id="askYes">Hapus</button>
+        </div>
+      </div>
     </div>
-    <label>Nama <input id="fNama" required placeholder="Nama orang / toko"></label>
-    <label>Jumlah (Rp) <input id="fJumlah" inputmode="numeric" required placeholder="0"></label>
-    <div class="row2">
-      <label>Tanggal <input type="date" id="fTgl" required></label>
-      <label>Jatuh tempo (cicilan 1) <input type="date" id="fJt"></label>
-    </div>
-    <label style="margin-bottom:4px">Tagihan bulanan</label>
-    <div class="seg" id="fTenorSeg" style="margin-bottom:8px">
-      <button type="button" data-v="1" class="on">Sekali</button><button type="button" data-v="6">6 bln</button><button type="button" data-v="12">1 tahun</button><button type="button" data-v="24">2 tahun</button><button type="button" data-v="c">Custom</button>
-    </div>
-    <label id="fTenorBox" hidden>Jumlah bulan (custom) <input id="fTenor" inputmode="numeric" placeholder="mis. 18"></label>
-    <div class="mu" id="fCicPrev" style="margin:-4px 0 10px;font-size:13px"></div>
-    <label>Keterangan <textarea id="fKet" rows="2" placeholder="Untuk apa hutang ini?"></textarea></label>
-    <label style="margin-bottom:4px">Foto invoice / nota</label>
-    <div class="prev" id="fPrev"></div>
-    <div class="row2">
-      <button type="button" class="btn" id="fCam">Ambil / pilih foto</button>
-      <button type="button" class="btn danger" id="fDel" hidden>Hapus foto</button>
-    </div>
-    <input type="file" id="fFile" accept="image/*" hidden>
-    <div class="act">
-      <button type="button" class="btn" data-close>Batal</button>
-      <button type="submit" class="btn pri">Simpan</button>
-    </div>
-  </form>
-</div>
+    <div id="busy" hidden><div>Memproses…</div></div>
+    <div id="toast" hidden></div>
 
-<!-- Pelanggan -->
-<div class="modal-bg" id="mCust" hidden><div class="modal wide" id="custBody"></div></div>
-
-<!-- Detail -->
-<div class="modal-bg" id="mDet" hidden><div class="modal" id="dBody"></div></div>
-
-<!-- Invoice -->
-<div class="modal-bg" id="mInv" hidden>
-  <div class="modal wide">
-    <label class="noprint" style="max-width:240px">Bulan tagihan
-      <input type="month" id="invBln">
-    </label>
-    <div class="paper" id="invPaper"></div>
-    <div class="act noprint">
-      <button class="btn" data-close>Tutup</button>
-      <a class="btn" id="invWA" target="_blank" rel="noopener">WhatsApp</a>
-      <button class="btn pri" id="invPng">Simpan PNG</button>
-    </div>
-  </div>
-</div>
-
-<!-- Pengaturan -->
-<div class="modal-bg" id="mSet" hidden>
-  <form class="modal" id="fSet">
-    <h2>Pengaturan</h2>
-    <label>URL Web App (Google Apps Script)
-      <input id="sUrl" placeholder="https://script.google.com/macros/s/XXXX/exec">
-    </label>
-    <label>Password (sama dengan SECRET di Code.gs)
-      <input id="sKey" type="password" autocomplete="off">
-    </label>
-    <label>Nama Anda (muncul di invoice)
-      <input id="sOwner" placeholder="Nama / usaha Anda">
-    </label>
-    <small>Kosongkan URL untuk memakai mode demo (data hanya di browser ini).</small>
-    <div style="margin-top:12px"><button type="button" class="btn sm" id="btnPw">Ganti password admin</button></div>
-    <div class="act">
-      <button type="button" class="btn" data-close>Batal</button>
-      <button type="submit" class="btn pri">Simpan &amp; Sinkron</button>
-    </div>
-  </form>
-</div>
-
-
-<!-- Login admin -->
-<div class="login" id="login" hidden>
-  <form class="lcard" id="fLogin">
-    <svg class="wmk big" role="img" aria-label="Catatan Hutang"><use href="#wm"/></svg>
-    <h2 id="lTitle">Masuk Admin</h2>
-    <p class="mu" id="lSub">Catatan Hutang</p>
-    <label id="lOldBox" hidden>Password lama
-      <input id="aOld" type="password" autocomplete="current-password">
-    </label>
-    <label id="lUBox">Username
-      <input id="aU" autocomplete="username" autocapitalize="none" spellcheck="false">
-    </label>
-    <label><span id="lPLbl">Password</span>
-      <div class="pw"><input id="aP" type="password" autocomplete="current-password"><button type="button" class="eye" id="aEye" aria-label="Tampilkan password"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-    </label>
-    <label id="lP2Box" hidden>Ulangi password
-      <input id="aP2" type="password" autocomplete="new-password">
-    </label>
-    <label class="chk" id="lRem"><input type="checkbox" id="aRem"> Ingat saya 30 hari</label>
-    <div class="lerr" id="lErr" hidden></div>
-    <div class="act">
-      <button type="button" class="btn" id="aCancel" hidden>Batal</button>
-      <button type="submit" class="btn pri" id="aGo">Masuk</button>
-    </div>
-  </form>
-</div>
-
-<div id="mAsk" hidden style="position:fixed;inset:0;background:rgba(10,14,20,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:40">
-  <div class="modal" style="border-radius:20px;max-width:380px">
-    <h2 id="askT">Hapus?</h2><p id="askM" class="mu" style="margin:0"></p>
-    <div class="act"><button type="button" class="btn" id="askNo">Batal</button><button type="button" class="btn danger" id="askYes">Hapus</button></div>
-  </div>
-</div>
-<div id="busy" hidden><div>Memproses…</div></div>
-<div id="toast" hidden></div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script>
-const $=s=>document.querySelector(s);
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rp=n=>'Rp\u00a0'+Math.round(Number(n)||0).toLocaleString('id-ID');
-const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
-const BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-const fmtD=s=>{if(!s)return'-';const [y,m,d]=String(s).slice(0,10).split('-');return `${+d} ${BLN[m-1]} ${y}`};
-const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-const daysBetween=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
-
-let S=JSON.parse(localStorage.getItem('ch_set')||'{}');
-let debts=[],pays=[],fTipe='semua',fStat='aktif',fPer='semua',qs='',curId=null;
-
-/* ---------- backend ---------- */
-const isDemo=()=>!S.url;
-async function call(action,data={}){
-  if(isDemo())return local(action,data);
-  let r;
-  try{r=await fetch(S.url,{method:'POST',body:JSON.stringify(Object.assign({key:S.key||'',action},data))})}
-  catch(e){throw new Error('Tidak bisa terhubung ke Apps Script. Cek URL dan pastikan akses deployment = "Siapa saja".')}
-  let j;try{j=await r.json()}catch(e){throw new Error('Respons server tidak valid. Pastikan URL berakhiran /exec dan deployment sudah diperbarui.')}
-  if(!j.ok)throw new Error(j.error||'Gagal');
-  return j;
-}
-function local(action,d){
-  const db=JSON.parse(localStorage.getItem('ch_demo')||'{"debts":[],"pays":[]}');
-  const save=()=>{try{localStorage.setItem('ch_demo',JSON.stringify(db))}catch(e){throw new Error('Penyimpanan browser penuh. Hubungkan ke Spreadsheet atau hapus beberapa foto.')}};
-  if(action==='saveDebt'){
-    const i=db.debts.findIndex(x=>x.id===d.debt.id),old=i>=0?db.debts[i]:{};
-    let foto=old.foto_id||'';if(d.hapusFoto)foto='';if(d.foto)foto=d.foto;
-    const rec=Object.assign({},d.debt,{foto_id:foto,dibuat:old.dibuat||new Date().toISOString()});
-    if(i>=0)db.debts[i]=rec;else db.debts.push(rec);save();
-  }else if(action==='deleteDebt'){
-    db.debts=db.debts.filter(x=>x.id!==d.id);db.pays=db.pays.filter(p=>p.hutang_id!==d.id);save();
-  }else if(action==='addPayment'){
-    db.pays.push(Object.assign({},d.pay,{foto_id:d.foto||'',dibuat:new Date().toISOString()}));save();
-  }else if(action==='updatePayment'){
-    const i=db.pays.findIndex(p=>p.id===d.pay.id);
-    if(i>=0){const old=db.pays[i];db.pays[i]=Object.assign({},old,d.pay,{foto_id:d.foto||old.foto_id});save()}
-  }else if(action==='deletePayment'){
-    db.pays=db.pays.filter(p=>p.id!==d.id);save();
-  }
-  return Promise.resolve({ok:true,debts:db.debts,pays:db.pays});
-}
-function apply(j){debts=j.debts||[];pays=j.pays||[];render();if(!$('#mCust').hidden)openCust(curCust,true);if(curId&&!$('#mDet').hidden)openDetail(curId,true)}
-async function run(fn){
-  $('#busy').hidden=false;
-  try{await fn()}catch(e){toast(e.message||String(e),true)}
-  finally{$('#busy').hidden=true}
-}
-const load=()=>run(async()=>apply(await call('list')));
-let tt;function toast(m,err){const t=$('#toast');t.textContent=m;t.className=err?'err':'';t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,err?5000:2200)}
-
-/* ---------- foto ---------- */
-function photoSrc(id,w=1000){if(!id)return'';id=String(id);return id.startsWith('data:')?id:`https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w}`}
-function photoLink(id){id=String(id);return id.startsWith('data:')?id:`https://drive.google.com/file/d/${encodeURIComponent(id)}/view`}
-function compress(file){
-  const max=isDemo()?800:1400,q=isDemo()?.6:.78;
-  return new Promise((res,rej)=>{
-    const img=new Image(),u=URL.createObjectURL(file);
-    img.onload=()=>{
-      const s=Math.min(1,max/Math.max(img.width,img.height));
-      const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
-      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
-      URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q));
-    };
-    img.onerror=()=>rej(new Error('Gagal membaca foto'));img.src=u;
-  });
-}
-
-/* ---------- hitung ---------- */
-const TAG=/\s*\[cicilan:(\d+)\]\s*$/;
-const tenorOf=d=>{const m=String(d.keterangan||'').match(TAG);return m?Math.max(1,Math.min(120,+m[1])):1};
-const ketOf=d=>String(d.keterangan||'').replace(TAG,'');
-function addMonths(ds,k){
-  const [y,m,dd]=ds.slice(0,10).split('-').map(Number),t=y*12+(m-1)+k,ny=Math.floor(t/12),nm=t%12;
-  const last=new Date(ny,nm+1,0).getDate();
-  return `${ny}-${String(nm+1).padStart(2,'0')}-${String(Math.min(dd,last)).padStart(2,'0')}`;
-}
-function sched(d,paid){
-  const n=tenorOf(d),tot=Number(d.jumlah),start=String(d.jatuh_tempo||d.tanggal).slice(0,10);
-  if(n===1){const p=Math.min(tot,Math.max(0,paid));return[{i:0,n:1,ym:start.slice(0,7),due:d.jatuh_tempo?String(d.jatuh_tempo).slice(0,10):'',amt:tot,paid:p,sisa:tot-p,lunas:tot-p<=0}]}
-  const base=Math.floor(tot/n);let left=paid;const out=[];
-  for(let i=0;i<n;i++){
-    const amt=i===n-1?tot-base*(n-1):base,p=Math.min(amt,Math.max(0,left));left-=p;
-    const due=addMonths(start,i);
-    out.push({i,n,ym:due.slice(0,7),due,amt,paid:p,sisa:amt-p,lunas:amt-p<=0});
-  }
-  return out;
-}
-function calc(d){
-  const paid=pays.filter(p=>p.hutang_id===d.id).reduce((a,p)=>a+Number(p.jumlah||0),0);
-  const sisa=Number(d.jumlah)-paid,sc=sched(d,paid),nxt=sc.find(x=>!x.lunas)||null;
-  const due=nxt?nxt.due:(d.jatuh_tempo?String(d.jatuh_tempo).slice(0,10):'');
-  let st='aktif';
-  if(sisa<=0)st='lunas';else if(due&&due<today())st='telat';
-  return{paid,sisa,st,sc,nxt,due};
-}
-function badge(d,c,row){
-  const st=row?(row.lunas?'lunas':(row.due&&row.due<today()?'telat':'aktif')):c.st,due=row?row.due:c.due;
-  if(st==='lunas')return'<span class="badge lunas">Lunas</span>';
-  if(st==='telat')return`<span class="badge telat">Telat ${daysBetween(due,today())} hari</span>`;
-  return due?`<span class="badge">Tempo ${fmtD(due)}</span>`:'<span class="badge">Tanpa tempo</span>';
-}
-function nextInv(tgl){
-  const pre='INV-'+tgl.slice(0,7).replace('-','')+'-';
-  const n=debts.filter(d=>String(d.no_invoice).startsWith(pre)).map(d=>+String(d.no_invoice).slice(pre.length)||0);
-  return pre+String((n.length?Math.max(...n):0)+1).padStart(3,'0');
-}
-
-/* ---------- render ---------- */
-function render(){
-  $('#modeTag').textContent=isDemo()?'Mode demo (lokal)':'Tersambung ke Google Spreadsheet';
-  $('#banner').hidden=!isDemo();
-  const all=debts.map(d=>({d,c:calc(d)}));
-  const sum=t=>all.filter(x=>x.d.tipe===t&&x.c.st!=='lunas').reduce((a,x)=>a+x.c.sisa,0);
-  const telat=all.filter(x=>x.c.st==='telat').length;
-  const net=sum('piutang')-sum('hutang');
-  const piu=sum('piutang'),hut=sum('hutang'),pp=piu+hut?Math.round(piu/(piu+hut)*100):0;
-  const jam=new Date().getHours(),salam=jam<11?'Selamat pagi':jam<15?'Selamat siang':jam<18?'Selamat sore':'Selamat malam';
-  $('#greet').textContent=salam+(S.owner?', '+S.owner:'');
-  $('#hari').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const hide=document.body.classList.contains('hide');
-  $('#sum').innerHTML=`
-    <div class="hero"><div class="htop"><small>Saldo bersih</small><button type="button" class="peek" data-peek>${hide?'Tampilkan':'Sembunyikan'}</button></div>
-      <b class="big">${net<0?'-':''}${rp(Math.abs(net))}</b>
-      <div class="ratio">${piu+hut?`<i class="a" style="flex:${piu}"></i><i class="b" style="flex:${hut}"></i>`:'<i style="flex:1"></i>'}</div>
-      <div class="legend"><span>Piutang ${pp}%</span><span>Hutang ${piu+hut?100-pp:0}%</span></div>
-      <span class="chip ${telat?'alert':''}">${telat?`⚠ ${telat} jatuh tempo terlewat`:'✓ Tidak ada yang terlambat'}</span></div>
-    <button type="button" class="sc in ${fTipe==='piutang'?'on':''}" data-tipe="piutang" aria-pressed="${fTipe==='piutang'}"><span class="ico">↓</span><small>Piutang · ke saya</small><b>${rp(piu)}</b></button>
-    <button type="button" class="sc out ${fTipe==='hutang'?'on':''}" data-tipe="hutang" aria-pressed="${fTipe==='hutang'}"><span class="ico">↑</span><small>Hutang · saya</small><b>${rp(hut)}</b></button>`;
-  const hue=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))%360;return h};
-  const q=qs.trim().toLowerCase();
-  const pEnd=fPer==='12'?addMonths(today(),11).slice(0,7):fPer==='custom'?$('#perTo').value:'',pFrom=fPer==='custom'?$('#perFrom').value:'';
-  let list=all.flatMap(x=>x.c.sc.map(r=>({d:x.d,c:x.c,r}))).filter(({d,r})=>(!pEnd||r.ym<=pEnd)&&(!pFrom||r.ym>=pFrom)&&(fTipe==='semua'||d.tipe===fTipe)&&(fStat==='semua'||(fStat==='lunas')===r.lunas)&&(!q||(d.nama+' '+d.no_invoice).toLowerCase().includes(q)));
-  list.sort((a,b)=>{
-    if(a.r.lunas!==b.r.lunas)return a.r.lunas?1:-1;
-    const ja=a.r.due||'9999',jb=b.r.due||'9999';
-    return ja!==jb?(ja<jb?-1:1):(String(b.d.tanggal)<String(a.d.tanggal)?-1:1);
-  });
-  const ps=$('#perSum'),po=list.filter(x=>!x.r.lunas);
-  ps.hidden=fPer==='semua';
-  if(fPer!=='semua')ps.textContent=`Periode ini: ${po.length} tagihan · ${rp(po.reduce((a,x)=>a+x.r.sisa,0))}`;
-  lastList=list;
-  const cg={};
-  list.forEach(x=>{const k=ckey(x.d);(cg[k]=cg[k]||[]).push(x)});
-  const custs=Object.keys(cg).map(k=>{
-    const g=cg[k],open=g.filter(x=>!x.r.lunas).sort((a,b)=>(a.r.due||'9999')<(b.r.due||'9999')?-1:1);
-    const pos=open.filter(x=>x.d.tipe==='piutang').reduce((a,x)=>a+x.r.sisa,0),neg=open.filter(x=>x.d.tipe==='hutang').reduce((a,x)=>a+x.r.sisa,0);
-    const totAmt=g.reduce((a,x)=>a+x.r.amt,0),totPaid=g.reduce((a,x)=>a+x.r.paid,0);
-    return{k,g,open,pos,neg,first:open[0],name:g[0].d.nama.trim(),pct:totAmt?Math.min(100,totPaid/totAmt*100):0,totAmt};
-  }).sort((a,b)=>{
-    if(!!a.open.length!==!!b.open.length)return a.open.length?-1:1;
-    const ja=a.first?a.first.r.due||'9999':'',jb=b.first?b.first.r.due||'9999':'';
-    return ja!==jb?(ja<jb?-1:1):a.name.localeCompare(b.name);
-  });
-  $('#count').textContent=custs.length+' orang';
-  $('#list').innerHTML=custs.length?custs.map(c=>{
-    const mixed=c.pos>0&&c.neg>0,val=mixed?c.pos-c.neg:(c.pos||c.neg),cls=mixed?(val>=0?'pos':'neg'):(c.pos?'pos':'neg');
-    const lbl=mixed?'Saldo':(c.pos?'Piutang':(c.neg?'Hutang':''));
-    return `<article class="card" data-cust="${esc(c.k)}">
-      <div class="thumb av">${esc(c.name.charAt(0).toUpperCase())}</div>
-      <div class="mid"><b>${esc(c.name)}</b><small>${c.open.length?`${c.open.length} tagihan`:'Semua lunas'} · ${new Set(c.g.map(x=>x.d.id)).size} catatan</small><div class="bar"><i style="width:${c.pct}%"></i></div></div>
-      <div class="rt"><b class="amt ${c.open.length?cls:'pos'}">${rp(c.open.length?Math.abs(val):c.totAmt)}</b><small>${lbl}</small><br>${c.first?badge(c.first.d,c.first.c,c.first.r):'<span class="badge lunas">Lunas</span>'}</div>
-      ${itemList(c.g)}
-    </article>`}).join(''):`<div class="empty">${fStat==='aktif'&&debts.length?'Semua tagihan sudah lunas':'Belum ada catatan.<br>Tekan <b>＋ Catat</b> untuk menambah.'}</div>`;
-}
-function itemList(rows){
-  const m=new Map();rows.forEach(x=>m.set(x.d.id,x));
-  const all=[...m.values()].sort((a,b)=>(a.c.st==='lunas')-(b.c.st==='lunas'));
-  return `<ul class="items">${all.slice(0,3).map(({d,c})=>`<li><span><em>${esc(ketOf(d)||'Tanpa keterangan')}</em><small>Total ${rp(d.jumlah)}${tenorOf(d)>1?` · ${tenorOf(d)}× ${rp(c.sc[0].amt)}`:''}</small></span><span class="val"><b class="${c.st==='lunas'?'pos':d.tipe==='piutang'?'pos':'neg'}">${c.st==='lunas'?'Lunas':rp(c.sisa)}</b><small>${c.st==='lunas'?'':'sisa '+(d.tipe==='piutang'?'piutang':'hutang')}</small></span></li>`).join('')}${all.length>3?`<li class="more">+${all.length-3} barang lainnya</li>`:''}</ul>`;
-}
-const ckey=d=>String(d.nama).trim().toLowerCase();
-let lastList=[],curCust=null;
-function cardHtml({d,c,r}){
-  const pct=r.amt?Math.min(100,Math.max(0,r.paid/r.amt*100)):0;
-  return `<article class="card" data-id="${esc(d.id)}">
-    <div class="thumb">${d.foto_id?`<img loading="lazy" src="${esc(photoSrc(d.foto_id,200))}" alt="">`:'—'}</div>
-    <div class="mid"><b>${esc(d.no_invoice)}</b><small>${r.n>1?`Cicilan ${r.i+1}/${r.n}`:fmtD(d.tanggal)} · ${d.tipe==='piutang'?'Piutang':'Hutang'}</small>${r.n>1?`<small>Sisa hutang setelah ini: <b style="display:inline;font-size:12px">${rp(c.sc.slice(r.i+1).reduce((a,x)=>a+x.amt,0))}</b></small>`:''}<div class="bar"><i style="width:${pct}%"></i></div></div>
-    <div class="rt"><b class="amt ${d.tipe==='piutang'?'pos':'neg'}">${rp(r.lunas?r.amt:r.sisa)}</b><br>${badge(d,c,r)}</div>
-  </article>`}
-function monthGroups(rows){
-  const groups={};
-  rows.forEach(x=>{(groups[x.r.ym]=groups[x.r.ym]||[]).push(x)});
-  return Object.keys(groups).sort().map(k=>{
-    const g=groups[k],open=g.filter(x=>!x.r.lunas),tot=open.reduce((a,x)=>a+x.r.sisa,0);
-    return `<div class="mhead"><span>${open.length?'TAGIHAN':'LUNAS'} · <b>${fmtBln(k)}</b></span><span>${open.length?rp(tot):''}</span></div>`+g.map(cardHtml).join('');
-  }).join('');
-}
-function debtCards(rows){
-  const m=new Map();
-  rows.forEach(x=>{if(!m.has(x.d.id))m.set(x.d.id,x)});
-  return [...m.values()].sort((a,b)=>{
-    const la=a.c.st==='lunas',lb=b.c.st==='lunas';
-    if(la!==lb)return la?1:-1;
-    const ja=a.c.due||'9999',jb=b.c.due||'9999';
-    return ja!==jb?(ja<jb?-1:1):(String(b.d.tanggal)<String(a.d.tanggal)?-1:1);
-  }).map(({d,c})=>{
-    const n=tenorOf(d),pct=Math.min(100,Math.max(0,c.paid/Number(d.jumlah)*100)),lunas=c.st==='lunas';
-    return `<article class="card" data-id="${esc(d.id)}">
-      <div class="thumb">${d.foto_id?`<img loading="lazy" src="${esc(photoSrc(d.foto_id,200))}" alt="">`:'—'}</div>
-      <div class="mid"><b>${esc(ketOf(d)||'Tanpa keterangan')}</b>
-        <small>${esc(d.no_invoice)} · ${fmtD(d.tanggal)} · ${d.tipe==='piutang'?'Piutang':'Hutang'}</small>
-        <small>Total ${rp(d.jumlah)} · terbayar ${rp(c.paid)}</small>
-        ${n>1?`<small>${n}× ${rp(c.sc[0].amt)} per bulan${c.nxt?` · cicilan ${c.nxt.i+1}/${n}`:''}</small>`:''}
-        <div class="bar"><i style="width:${pct}%"></i></div></div>
-      <div class="rt"><b class="amt ${d.tipe==='piutang'?'pos':'neg'}">${rp(lunas?d.jumlah:c.sisa)}</b><small>${lunas?'':'sisa'}</small><br>${badge(d,c)}</div>
-    </article>`}).join('');
-}
-function openCust(k,keep){
-  curCust=k;
-  const rows=lastList.filter(x=>ckey(x.d)===k);
-  if(!rows.length){closeM('#mCust');return}
-  const open=rows.filter(x=>!x.r.lunas),pos=open.filter(x=>x.d.tipe==='piutang').reduce((a,x)=>a+x.r.sisa,0),neg=open.filter(x=>x.d.tipe==='hutang').reduce((a,x)=>a+x.r.sisa,0);
-  $('#custBody').innerHTML=`<div class="dhead"><h2>${esc(rows[0].d.nama.trim())}</h2><button type="button" class="tutup" data-close>✕ Tutup</button></div>
-    ${pos?`<div class="kv"><span>Piutang (ke saya)</span><span><b class="pos">${rp(pos)}</b></span></div>`:''}
-    ${neg?`<div class="kv"><span>Hutang (saya)</span><span><b class="neg">${rp(neg)}</b></span></div>`:''}
-    ${!open.length?'<div class="kv"><span>Status</span><span><b class="pos">Semua lunas</b></span></div>':''}
-    <div class="sec">Catatan hutang</div>
-    ${debtCards(rows)}
-    <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;font-size:14px;padding:6px 0">Tagihan per bulan</summary>${monthGroups(rows)}</details>`;
-  openM('#mCust');
-}
-
-/* ---------- modal ---------- */
-const openM=id=>{$(id).hidden=false;document.body.style.overflow='hidden'};
-const closeM=id=>{$(id).hidden=true;if(document.querySelectorAll('.modal-bg:not([hidden])').length===0)document.body.style.overflow=''};
-document.querySelectorAll('.modal-bg').forEach(m=>{
-  m.addEventListener('mousedown',e=>{if(e.target===m)closeM('#'+m.id)});
-  m.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeM('#'+m.id)});
-});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-bg:not([hidden])').forEach(m=>closeM('#'+m.id))});
-function bindSeg(sel,cb){$(sel).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(sel).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.v)})}
-function setSeg(sel,v){$(sel).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===v))}
-bindSeg('#segTipe',v=>{fTipe=v;render()});
-bindSeg('#segStat',v=>{fStat=v;render()});
-bindSeg('#segPer',v=>{
-  fPer=v;$('#perRange').hidden=v!=='custom';
-  if(v==='custom'&&!$('#perFrom').value){$('#perFrom').value=today().slice(0,7);$('#perTo').value=addMonths(today(),11).slice(0,7)}
-  render();
-});
-$('#perFrom').addEventListener('input',render);$('#perTo').addEventListener('input',render);
-$('#q').addEventListener('input',e=>{qs=e.target.value;render()});
-$('#list').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openCust(c.dataset.cust)});
-$('#custBody').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openDetail(c.dataset.id)});
-$('#btnSync').onclick=load;
-const SVG=p=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px" aria-hidden="true">${p}</svg>`;
-function setTheme(t,save){
-  document.documentElement.dataset.theme=t;
-  const dark=t==='dark',b=$('#btnTheme'),label=dark?'Ganti ke mode terang':'Ganti ke mode gelap';
-  b.innerHTML=SVG(dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>':'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>');
-  b.title=label;b.setAttribute('aria-label',label);
-  document.querySelector('meta[name="theme-color"]').content=dark?'#0b0c09':'#eef0ea';
-  if(save)try{localStorage.setItem('ch_theme',t)}catch(e){}
-}
-setTheme(document.documentElement.dataset.theme);
-$('#btnTheme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true);
-if(localStorage.getItem('ch_hide')==='1')document.body.classList.add('hide');
-$('#sum').addEventListener('click',e=>{
-  if(e.target.closest('[data-peek]')){localStorage.setItem('ch_hide',document.body.classList.toggle('hide')?'1':'0');render();return}
-  const b=e.target.closest('[data-tipe]');if(!b)return;
-  fTipe=fTipe===b.dataset.tipe?'semua':b.dataset.tipe;setSeg('#segTipe',fTipe);render();
-});
-
-/* ---------- form catat ---------- */
-let editId=null,tipeVal='piutang',fp={nw:null,old:'',rm:false};
-bindSeg('#fTipe',v=>tipeVal=v);
-const numFmt=el=>el.addEventListener('input',()=>{const n=el.value.replace(/\D/g,'');el.value=n?Number(n).toLocaleString('id-ID'):''});
-const num=s=>Number(String(s).replace(/\D/g,''))||0;
-numFmt($('#fJumlah'));
-function cicPrev(){
-  const j=num($('#fJumlah').value),n=num($('#fTenor').value),jt=$('#fJt').value||$('#fTgl').value;
-  $('#fCicPrev').textContent=(j&&n>1)?`${n} bulan × ± ${rp(Math.floor(j/n))} per bulan`+(jt?` · ${fmtBln(jt.slice(0,7))} s/d ${fmtBln(addMonths(jt,n-1).slice(0,7))}`:''):'';
-}
-function setTenorUI(n){
-  const preset=[1,6,12,24].includes(n);
-  setSeg('#fTenorSeg',preset?String(n):'c');
-  $('#fTenorBox').hidden=preset;
-  $('#fTenor').value=n>1?n:'';
-  cicPrev();
-}
-$('#fTenorSeg').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.v==='c'){setSeg('#fTenorSeg','c');$('#fTenorBox').hidden=false;$('#fTenor').value='';$('#fTenor').focus();cicPrev()}
-  else setTenorUI(+b.dataset.v);
-});
-$('#fJt').addEventListener('input',cicPrev);$('#fTgl').addEventListener('input',cicPrev);
-$('#fJumlah').addEventListener('input',cicPrev);$('#fTenor').addEventListener('input',cicPrev);
-function fPrevRender(){
-  const src=fp.nw||(!fp.rm&&fp.old?photoSrc(fp.old,800):'');
-  $('#fPrev').innerHTML=src?`<img src="${esc(src)}" alt="Foto invoice">`:'<small>Belum ada foto</small>';
-  $('#fDel').hidden=!src;
-}
-function openForm(id){
-  editId=id||null;const d=id?debts.find(x=>x.id===id):null;
-  $('#fTitle').textContent=d?'Ubah Catatan':'Catat Baru';
-  tipeVal=d?d.tipe:'piutang';setSeg('#fTipe',tipeVal);
-  $('#fNama').value=d?d.nama:'';
-  $('#fJumlah').value=d?Number(d.jumlah).toLocaleString('id-ID'):'';
-  $('#fTgl').value=d?String(d.tanggal).slice(0,10):today();
-  $('#fJt').value=d?String(d.jatuh_tempo||'').slice(0,10):'';
-  $('#fKet').value=d?ketOf(d):'';
-  setTenorUI(d?tenorOf(d):1);
-  fp={nw:null,old:d?String(d.foto_id||''):'',rm:false};fPrevRender();
-  closeM('#mDet');openM('#mForm');
-}
-$('#fab').onclick=()=>openForm();
-$('#fCam').onclick=()=>$('#fFile').click();
-$('#fFile').onchange=async e=>{
-  const f=e.target.files[0];e.target.value='';if(!f)return;
-  try{fp.nw=await compress(f);fp.rm=false;fPrevRender()}catch(er){toast(er.message,true)}
-};
-$('#fDel').onclick=()=>{fp.nw=null;fp.rm=true;fPrevRender()};
-$('#fForm').onsubmit=e=>{
-  e.preventDefault();
-  const jumlah=num($('#fJumlah').value);
-  if(num($('#fTenor').value)>1&&!$('#fJt').value){toast('Isi jatuh tempo untuk cicilan pertama',true);return}
-  if(!jumlah){toast('Jumlah harus lebih dari 0',true);return}
-  const old=editId?debts.find(x=>x.id===editId):null,tgl=$('#fTgl').value;
-  const debt={id:editId||uid('D'),no_invoice:old?old.no_invoice:nextInv(tgl),tanggal:tgl,nama:$('#fNama').value.trim(),tipe:tipeVal,jumlah,jatuh_tempo:$('#fJt').value,keterangan:($('#fKet').value.trim()+(num($('#fTenor').value)>1?` [cicilan:${Math.min(120,num($('#fTenor').value))}]`:'')).trim()};
-  const id=debt.id;
-  run(async()=>{
-    apply(await call('saveDebt',{debt,foto:fp.nw,hapusFoto:fp.rm&&!fp.nw}));
-    closeM('#mForm');toast('Tersimpan');openDetail(id);
-  });
-};
-
-/* ---------- konfirmasi (pengganti confirm() bawaan browser) ---------- */
-function askDel(title,msg){
-  return new Promise(res=>{
-    $('#askT').textContent=title;$('#askM').textContent=msg;$('#mAsk').hidden=false;
-    const done=v=>{$('#mAsk').hidden=true;$('#askYes').onclick=$('#askNo').onclick=$('#mAsk').onclick=null;res(v)};
-    $('#askYes').onclick=()=>done(true);$('#askNo').onclick=()=>done(false);
-    $('#mAsk').onclick=e=>{if(e.target.id==='mAsk')done(false)};
-  });
-}
-/* ---------- detail ---------- */
-let payFoto=null,editPid=null,pre=null;
-function openDetail(id,keep){
-  const d=debts.find(x=>x.id===id);if(!d){closeM('#mDet');return}
-  curId=id;const c=calc(d);
-  const ps=pays.filter(p=>p.hutang_id===id).sort((a,b)=>String(a.tanggal)<String(b.tanggal)?-1:1);
-  if(!keep)editPid=null;
-  const editing=editPid?pays.find(p=>p.id===editPid):null;
-  const keepVals=pre||(keep?{j:$('#pJml')&&$('#pJml').value,t:$('#pTgl')&&$('#pTgl').value,n:$('#pCat')&&$('#pCat').value}:{});pre=null;
-  if(!keep)payFoto=null;
-  $('#dBody').innerHTML=`
-    <div class="dhead"><h2>${esc(d.nama)} <small style="font-weight:400">· ${d.tipe==='piutang'?'Piutang':'Hutang'}</small></h2><button type="button" class="tutup" data-close>✕ Tutup</button></div>
-    <div class="dcols"><div>
-    ${tenorOf(d)>1?`<div class="plan"><small>Tagihan per bulan</small><b>${rp(c.sc[0].amt)}</b><small>× ${tenorOf(d)} bulan · ${c.nxt?`Cicilan ${c.nxt.i+1}/${tenorOf(d)}, sisa ${rp(c.nxt.sisa)}`:'Semua cicilan lunas'}</small></div>`:''}
-    <div class="kv"><span>No. invoice</span><span>${esc(d.no_invoice)}</span></div>
-    <div class="kv"><span>Tanggal</span><span>${fmtD(d.tanggal)}</span></div>
-    <div class="kv"><span>${tenorOf(d)>1?'Cicilan berikutnya':'Jatuh tempo'}</span><span>${fmtD(c.due)} ${badge(d,c)}</span></div>
-    <div class="kv"><span>Total</span><span><b>${rp(d.jumlah)}</b></span></div>
-    <div class="kv"><span>Terbayar</span><span>${rp(c.paid)}</span></div>
-    <div class="kv"><span>Sisa</span><span><b class="${c.st==='lunas'?'pos':(d.tipe==='piutang'?'pos':'neg')}">${rp(Math.max(0,c.sisa))}</b></span></div>
-    ${ketOf(d)?`<div class="kv"><span>Keterangan</span><span>${esc(ketOf(d))}</span></div>`:''}
-    ${d.foto_id?`<div class="photo-big"><div class="sec">Foto invoice</div><a href="${esc(photoLink(d.foto_id))}" target="_blank" rel="noopener"><img src="${esc(photoSrc(d.foto_id,1000))}" alt="Foto invoice"></a></div>`:''}
-    </div>${tenorOf(d)>1?`<div><div class="sec">Jadwal cicilan</div><table class="jdw"><thead><tr><th>Bulan</th><th>Cicilan</th><th>Dibayar</th><th>Sisa hutang</th><th>Tempo</th></tr></thead><tbody><tr class="awal"><td colspan="3">Total awal</td><td><b>${Math.round(d.jumlah).toLocaleString('id-ID')}</b></td><td></td></tr>${(()=>{let left=Number(d.jumlah);const f=n=>Math.round(n).toLocaleString('id-ID');return c.sc.map(r=>{left-=r.amt;return`<tr class="${r.lunas?'ok':''}"><td>${r.i+1}. ${BLN[+r.ym.slice(5)-1]} ${r.ym.slice(2,4)}</td><td>${f(r.amt)}</td><td>${r.paid?f(r.paid):'–'}</td><td><b>${f(left)}</b></td><td>${r.lunas?'<span class="badge lunas">Lunas</span>':r.due<today()?`<span class="badge telat">Telat ${daysBetween(r.due,today())} hr</span>`:`<span class="badge">${+r.due.slice(8)} ${BLN[+r.due.slice(5,7)-1]}</span>`}</td></tr>`}).join('')})()}</tbody></table></div>`:''}
-    <div>
-    <div class="sec">Riwayat pembayaran${ps.length?` <small>· ${ps.length}× · ${rp(c.paid)}</small>`:''}</div>
-    ${ps.length?(()=>{const row=p=>`<div class="pay">
-      ${p.foto_id?`<a href="${esc(photoLink(p.foto_id))}" target="_blank" rel="noopener"><img src="${esc(photoSrc(p.foto_id,200))}" alt="Bukti"></a>`:''}
-      <div class="pi"><b>${rp(p.jumlah)}</b><br><small>${fmtD(p.tanggal)}${p.catatan?' · '+esc(p.catatan):''}</small></div>
-      <button class="edit" data-act="editpay" data-pid="${esc(p.id)}" title="Ubah">✎</button>
-      <button class="x" data-act="delpay" data-pid="${esc(p.id)}" title="Hapus">✕</button></div>`,nw=ps.slice().reverse();return nw.slice(0,2).map(row).join('')+(nw.length>2?`<details class="old"${editing?' open':''}><summary>Lihat ${nw.length-2} pembayaran lainnya</summary><div>${nw.slice(2).map(row).join('')}</div></details>`:'')})():'<small>Belum ada pembayaran.</small>'}
-    ${(c.st!=='lunas'||editing)?`<div class="payform"><div class="sec">${editing?'Ubah pembayaran':'Catat pembayaran'}</div>
-    <div class="row2">
-      <input id="pJml" aria-label="Jumlah" inputmode="numeric" value="${esc(keepVals.j||'')}" placeholder="Jumlah ${Math.round(c.nxt?c.nxt.sisa:c.sisa).toLocaleString('id-ID')}">
-      <input id="pTgl" aria-label="Tanggal" type="date" value="${esc(keepVals.t||today())}">
-    </div>
-    <input id="pCat" aria-label="Catatan" value="${esc(keepVals.n||'')}" placeholder="Catatan: transfer, tunai, dll.">
-    <div class="pbtn">
-      <button class="btn sm" data-act="payfoto">${payFoto||(editing&&editing.foto_id)?'Ganti bukti':'Bukti'}</button>
-      <button class="btn sm" data-act="lunasi">${tenorOf(d)>1?'Isi cicilan':'Isi penuh'}</button>
-      <button class="btn sm pri" data-act="addpay">Simpan</button>
-    </div>
-    ${payFoto?`<div class="prev"><img src="${esc(payFoto)}" alt="Bukti"></div>`:''}
-    <input type="file" id="pFile" accept="image/*" hidden>
-    ${editing?'<button class="btn sm" data-act="cancelpay">Batal ubah</button>':''}</div>`:''}
-    </div></div>
-    <div class="act" style="flex-wrap:wrap">
-      <button class="btn" data-act="inv">Invoice</button>
-      <button class="btn" data-act="edit">Ubah</button>
-      <button class="btn danger" data-act="del">Hapus</button>
-    </div>`;
-  const j=$('#pJml');if(j)numFmt(j);
-  openM('#mDet');
-}
-$('#dBody').addEventListener('click',e=>{
-  const b=e.target.closest('[data-act]');if(!b)return;
-  const act=b.dataset.act,d=debts.find(x=>x.id===curId);if(!d)return;
-  if(act==='edit')openForm(d.id);
-  else if(act==='inv')openInvoice(d.id);
-  else if(act==='lunasi'){const c=calc(d);$('#pJml').value=Math.max(0,Math.round(c.nxt?c.nxt.sisa:c.sisa)).toLocaleString('id-ID')}
-  else if(act==='payfoto')$('#pFile').click();
-  else if(act==='editpay'){
-    const p=pays.find(x=>x.id===b.dataset.pid);if(!p)return;
-    editPid=p.id;payFoto=null;
-    pre={j:Number(p.jumlah).toLocaleString('id-ID'),t:String(p.tanggal).slice(0,10),n:p.catatan||''};
-    openDetail(d.id,true);
-    setTimeout(()=>{const e=$('#pJml');if(e)e.scrollIntoView({behavior:'smooth',block:'center'})},50);
-  }
-  else if(act==='cancelpay'){editPid=null;payFoto=null;openDetail(d.id)}
-  else if(act==='addpay'&&editPid){
-    const jml=num($('#pJml').value);if(!jml){toast('Isi jumlah pembayaran',true);return}
-    const old=pays.find(x=>x.id===editPid),pay={id:editPid,hutang_id:d.id,tanggal:$('#pTgl').value||today(),jumlah:jml,catatan:$('#pCat').value.trim()};
-    run(async()=>{
-      let j,lost=false;
-      try{j=await call('updatePayment',{pay,foto:payFoto})}
-      catch(e){
-        if(isDemo())throw e;
-        await call('deletePayment',{id:editPid});
-        j=await call('addPayment',{pay,foto:payFoto});
-        lost=!!(old&&old.foto_id&&!payFoto);
-      }
-      editPid=null;payFoto=null;apply(j);
-      toast(lost?'Pembayaran diubah (bukti lama terhapus, unggah ulang bila perlu)':'Pembayaran diubah');openDetail(d.id);
-    });
-  }
-  else if(act==='addpay'){
-    const jml=num($('#pJml').value);if(!jml){toast('Isi jumlah pembayaran',true);return}
-    const pay={id:uid('P'),hutang_id:d.id,tanggal:$('#pTgl').value||today(),jumlah:jml,catatan:$('#pCat').value.trim()};
-    run(async()=>{apply(await call('addPayment',{pay,foto:payFoto}));payFoto=null;toast('Pembayaran dicatat');openDetail(d.id)});
-  }
-  else if(act==='delpay'){
-    const pid=b.dataset.pid;
-    askDel('Hapus pembayaran?','Pembayaran ini akan dihapus dan sisa tagihan dihitung ulang.').then(ok=>{
-      if(ok)run(async()=>{apply(await call('deletePayment',{id:pid}));toast('Pembayaran dihapus')});
-    });
-  }
-  else if(act==='del'){
-    const did=d.id;
-    askDel('Hapus catatan?',`"${d.nama}" beserta semua pembayaran dan fotonya akan dihapus permanen.`).then(ok=>{
-      if(ok)run(async()=>{apply(await call('deleteDebt',{id:did}));closeM('#mDet');curId=null;toast('Catatan dihapus')});
-    });
-  }
-});
-$('#dBody').addEventListener('change',async e=>{
-  if(e.target.id!=='pFile')return;
-  const f=e.target.files[0];if(!f)return;
-  try{payFoto=await compress(f);openDetail(curId,true)}catch(er){toast(er.message,true)}
-});
-
-/* ---------- invoice ---------- */
-const BLN_FULL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-const fmtBln=ym=>{const [y,m]=ym.split('-');return BLN_FULL[m-1]+' '+y};
-let invId=null;
-function openInvoice(id,ym){
-  const d=debts.find(x=>x.id===id);if(!d)return;
-  invId=id;
-  const all=pays.filter(p=>p.hutang_id===id).sort((a,b)=>String(a.tanggal)<String(b.tanggal)?-1:1);
-  // bulan default: bulan pembayaran terakhir, atau bulan ini bila belum ada pembayaran
-  if(!ym)ym=all.length?String(all[all.length-1].tanggal).slice(0,7):today().slice(0,7);
-  $('#invBln').value=ym;
-  const cI=calc(d),inst=cI.sc.find(x=>x.ym===ym);
-  const bulanIni=all.filter(p=>String(p.tanggal).slice(0,7)===ym);
-  const dibayar=bulanIni.reduce((a,p)=>a+Number(p.jumlah),0);
-  const bukti=bulanIni.filter(p=>p.foto_id);
-  $('#invPaper').innerHTML=`
-    <div class="inv-h"><div><h1>INVOICE</h1><div class="mu">${esc(d.no_invoice)}</div></div>
-      <div class="inv-r">Periode: <b>${fmtBln(ym)}</b></div></div>
-    <div class="inv-p"><div><small>ATAS NAMA</small><b>${esc(d.nama)}</b>${ketOf(d)?`<div class="mu">${esc(ketOf(d))}</div>`:''}${inst&&inst.n>1?`<div class="mu">Cicilan ke-${inst.i+1} dari ${inst.n} · Tagihan ${rp(inst.amt)} · ${inst.lunas?'Terbayar':'Sisa '+rp(inst.sisa)}</div>`:''}</div></div>
-    ${bulanIni.length?`<table><thead><tr><th>Pembayaran</th><th>Jumlah</th></tr></thead><tbody>
-      ${bulanIni.map(p=>`<tr><td>${fmtD(p.tanggal)}${p.catatan?' · '+esc(p.catatan):''}</td><td>${rp(p.jumlah)}</td></tr>`).join('')}
-      <tr class="tot"><td>Total dibayar</td><td>${rp(dibayar)}</td></tr>
-    </tbody></table>`:'<p class="mu">Tidak ada pembayaran pada bulan ini.</p>'}
-    ${bukti.length?`<div class="lamp"><small>BUKTI PEMBAYARAN</small>${bukti.map(p=>`<img src="${esc(photoSrc(p.foto_id,1000))}" alt="Bukti ${fmtD(p.tanggal)}">`).join('')}</div>`:''}
-    <div class="foot">Dicetak ${fmtD(today())} · Catatan Hutang</div>`;
-  const wa=$('#invWA');
-  if(bulanIni.length){
-    const msg=d.tipe==='piutang'
-      ?`Halo ${d.nama}, pembayaran ${d.no_invoice} bulan ${fmtBln(ym)} sebesar ${rp(dibayar)} sudah kami terima. Terima kasih 🙏`
-      :`Halo ${d.nama}, pembayaran ${d.no_invoice} bulan ${fmtBln(ym)} sebesar ${rp(dibayar)} sudah saya bayarkan. Terima kasih 🙏`;
-    wa.href='https://wa.me/?text='+encodeURIComponent(msg);wa.hidden=false;
-  }else wa.hidden=true;
-  openM('#mInv');
-}
-$('#invBln').addEventListener('change',e=>{if(e.target.value&&invId)openInvoice(invId,e.target.value)});
-$('#invPng').onclick=async()=>{
-  const el=$('#invPaper'),d=debts.find(x=>x.id===invId);
-  if(!window.html2canvas){toast('Pustaka gambar belum termuat. Cek koneksi internet.',true);return}
-  $('#busy').hidden=false;
-  try{
-    await Promise.all([...el.querySelectorAll('img')].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})));
-    let cv,noImg=false;
-    const opt={scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,scrollX:0,scrollY:-window.scrollY};
-    try{cv=await html2canvas(el,opt)}
-    catch(e){noImg=true;cv=await html2canvas(el,Object.assign(opt,{ignoreElements:n=>n.tagName==='IMG'}))}
-    const blob=await new Promise((res,rej)=>{try{cv.toBlob(b=>b?res(b):rej(new Error('x')),'image/png')}catch(e){rej(e)}});
-    const name=`${(d?d.no_invoice:'invoice')}_${$('#invBln').value}.png`;
-    const url=URL.createObjectURL(blob),a=document.createElement('a');
-    a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),4000);
-    toast(noImg?'PNG tersimpan (foto bukti tidak ikut, diblokir browser)':'PNG tersimpan');
-  }catch(e){toast('Gagal membuat PNG',true)}
-  finally{$('#busy').hidden=true}
-};
-
-/* ---------- pengaturan ---------- */
-$('#btnSet').onclick=()=>{$('#sUrl').value=S.url||'';$('#sKey').value=S.key||'';$('#sOwner').value=S.owner||'';openM('#mSet')};
-$('#fSet').onsubmit=e=>{
-  e.preventDefault();
-  S={url:$('#sUrl').value.trim(),key:$('#sKey').value,owner:$('#sOwner').value.trim()};
-  localStorage.setItem('ch_set',JSON.stringify(S));
-  closeM('#mSet');debts=[];pays=[];render();load();
-};
-
-/* ---------- login admin ---------- */
-/* Catatan: ini gerbang di sisi browser. Melindungi tampilan di perangkat ini, bukan data di Spreadsheet
-   (itu dilindungi SECRET di Apps Script). */
-const AUTH_K='ch_auth',SESS_K='ch_sess',DAY30=30*864e5;
-const _enc=new TextEncoder();
-const b64=u=>btoa(String.fromCharCode(...u)),unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
-async function hashPw(pw,salt,m){
-  if(m!=='fb'&&window.crypto&&crypto.subtle){
-    const k=await crypto.subtle.importKey('raw',_enc.encode(pw),'PBKDF2',false,['deriveBits']);
-    const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:unb64(salt),iterations:150000,hash:'SHA-256'},k,256);
-    return b64(new Uint8Array(bits));
-  }
-  let h1=0xdeadbeef,h2=0x41c6ce57;const t=salt+'|'+pw;
-  for(let r=0;r<2000;r++)for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
-  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
-  h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
-  return (h2>>>0).toString(16)+(h1>>>0).toString(16);
-}
-const canSub=()=>!!(window.crypto&&crypto.subtle);
-const getAuth=()=>{try{return JSON.parse(localStorage.getItem(AUTH_K)||'null')}catch(e){return null}};
-const sessOk=()=>{try{return !!sessionStorage.getItem(SESS_K)||+localStorage.getItem(SESS_K)>Date.now()}catch(e){return false}};
-const setSess=rem=>{try{sessionStorage.setItem(SESS_K,'1');if(rem)localStorage.setItem(SESS_K,String(Date.now()+DAY30))}catch(e){}};
-const clearSess=()=>{try{sessionStorage.removeItem(SESS_K);localStorage.removeItem(SESS_K)}catch(e){}};
-const newSalt=()=>b64(crypto.getRandomValues(new Uint8Array(16)));
-
-let aMode='login',fails=0,lockUntil=0;
-function lErr(m){const e=$('#lErr');e.textContent=m||'';e.hidden=!m;return false}
-function showLogin(mode){
-  aMode=mode;
-  const set=mode==='setup',chg=mode==='change';
-  $('#lTitle').textContent=set?'Buat Akun Admin':chg?'Ganti Password':'Masuk Admin';
-  $('#lSub').textContent=set?'Pertama kali dipakai. Buat username & password untuk masuk.':chg?'Masukkan password lama, lalu password baru.':'Catatan Hutang';
-  $('#lOldBox').hidden=!chg;$('#lUBox').hidden=chg;$('#lP2Box').hidden=!(set||chg);$('#lRem').hidden=chg;$('#aCancel').hidden=!chg;
-  $('#lPLbl').textContent=chg?'Password baru':'Password';
-  $('#aP').autocomplete=(set||chg)?'new-password':'current-password';
-  $('#aGo').textContent=set?'Buat & Masuk':chg?'Simpan':'Masuk';
-  ['#aOld','#aU','#aP','#aP2'].forEach(i=>$(i).value='');$('#aP').type='password';$('#aP2').type='password';
-  lErr('');$('#login').hidden=false;
-  setTimeout(()=>$(chg?'#aOld':'#aU').focus(),50);
-}
-function enterApp(){
-  document.body.classList.remove('locked');$('#login').hidden=true;
-  ['#aOld','#aU','#aP','#aP2'].forEach(i=>$(i).value='');
-  render();load();
-}
-function lockApp(){
-  clearSess();debts=[];pays=[];curId=null;curCust=null;
-  document.querySelectorAll('.modal-bg').forEach(m=>m.hidden=true);
-  render();document.body.classList.add('locked');showLogin('login');
-}
-$('#aEye').onclick=()=>{const t=$('#aP').type==='password'?'text':'password';$('#aP').type=t;$('#aP2').type=t};
-$('#aCancel').onclick=()=>{$('#login').hidden=true};
-$('#fLogin').onsubmit=async e=>{
-  e.preventDefault();lErr('');
-  const u=$('#aU').value.trim(),p=$('#aP').value,btn=$('#aGo');
-  btn.disabled=true;
-  try{
-    if(aMode==='setup'){
-      if(u.length<3)return lErr('Username minimal 3 karakter');
-      if(p.length<6)return lErr('Password minimal 6 karakter');
-      if(p!==$('#aP2').value)return lErr('Ulangi password tidak sama');
-      const salt=newSalt(),m=canSub()?'pb':'fb';
-      localStorage.setItem(AUTH_K,JSON.stringify({u:u.toLowerCase(),salt,m,hash:await hashPw(p,salt,m)}));
-      setSess($('#aRem').checked);enterApp();
-    }else if(aMode==='login'){
-      if(Date.now()<lockUntil)return lErr(`Terlalu banyak percobaan. Coba lagi ${Math.ceil((lockUntil-Date.now())/1000)} detik.`);
-      const a=getAuth();
-      const ok=a&&u.toLowerCase()===a.u&&await hashPw(p,a.salt,a.m)===a.hash;
-      if(!ok){if(++fails>=5){lockUntil=Date.now()+30000;fails=0}return lErr('Username atau password salah')}
-      fails=0;setSess($('#aRem').checked);enterApp();
-    }else{
-      const a=getAuth();
-      if(!a||await hashPw($('#aOld').value,a.salt,a.m)!==a.hash)return lErr('Password lama salah');
-      if(p.length<6)return lErr('Password baru minimal 6 karakter');
-      if(p!==$('#aP2').value)return lErr('Ulangi password tidak sama');
-      const salt=newSalt(),m=canSub()?'pb':'fb';
-      localStorage.setItem(AUTH_K,JSON.stringify({u:a.u,salt,m,hash:await hashPw(p,salt,m)}));
-      $('#login').hidden=true;toast('Password admin diganti');
-    }
-  }catch(err){lErr('Gagal: '+(err.message||err))}
-  finally{btn.disabled=false}
-};
-$('#btnOut').onclick=lockApp;
-$('#btnPw').onclick=()=>{closeM('#mSet');showLogin('change')};
-
-if(getAuth()&&sessOk())enterApp();
-else showLogin(getAuth()?'login':'setup');
-</script>
-</body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="app.js"></script>
+  </body>
 </html>
